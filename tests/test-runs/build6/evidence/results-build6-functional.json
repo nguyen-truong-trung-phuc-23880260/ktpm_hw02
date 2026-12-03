@@ -1,0 +1,824 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\VB2\\KTPM\\HW02\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/test-scripts/functional/"
+    ],
+    "configFile": "D:\\VB2\\KTPM\\HW02\\playwright.config.ts",
+    "rootDir": "D:/VB2/KTPM/HW02/tests/test-scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/VB2/KTPM/HW02/test-results/build6-functional",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/VB2/KTPM/HW02/tests/test-scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\VB2\\KTPM\\HW02\\test-results\\build6-functional",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "D:\\VB2\\KTPM\\HW02\\tests\\test-scripts",
+        "snapshotDir": "D:\\VB2\\KTPM\\HW02\\tests\\test-scripts",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 90000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "headless": true,
+          "trace": "off",
+          "screenshot": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "tests/test-runs/build6/evidence/results-build6-functional.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "tests/test-runs/build6/evidence/playwright-report-build6-functional",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "functional\\TC-ADD-001.spec.ts",
+      "file": "functional/TC-ADD-001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-ADD-001 Add two numbers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "requirements",
+                  "description": "FR-ADD-01"
+                },
+                {
+                  "type": "evidence",
+                  "description": "tests/test-runs/build6/evidence/TC-ADD-001_build6_pass.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2440,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "2 Add 3 = 5",
+                      "duration": 357
+                    },
+                    {
+                      "title": "1.5 Add 2.25 = 3.75",
+                      "duration": 242
+                    },
+                    {
+                      "title": "-5 Add 3 = -2",
+                      "duration": 848
+                    }
+                  ],
+                  "startTime": "2026-12-03T09:35:29.125Z",
+                  "annotations": [
+                    {
+                      "type": "requirements",
+                      "description": "FR-ADD-01"
+                    },
+                    {
+                      "type": "evidence",
+                      "description": "tests/test-runs/build6/evidence/TC-ADD-001_build6_pass.png"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "657dc115696e952ee841-aae45ed8fc99406560bf",
+          "file": "functional/TC-ADD-001.spec.ts",
+          "line": 14,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "functional\\TC-CAT-001.spec.ts",
+      "file": "functional/TC-CAT-001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-CAT-001 Concatenate joins the inputs as text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "requirements",
+                  "description": "FR-CAT-01"
+                },
+                {
+                  "type": "evidence",
+                  "description": "tests/test-runs/build6/evidence/TC-CAT-001_build6_pass.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3351,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "ab . cd = abcd",
+                      "duration": 806
+                    },
+                    {
+                      "title": "1 . 2 = 12",
+                      "duration": 493
+                    },
+                    {
+                      "title": "-1 . 2 = -12",
+                      "duration": 159
+                    },
+                    {
+                      "title": "abc . x = abcx",
+                      "duration": 1069
+                    }
+                  ],
+                  "startTime": "2026-12-03T09:35:31.645Z",
+                  "annotations": [
+                    {
+                      "type": "requirements",
+                      "description": "FR-CAT-01"
+                    },
+                    {
+                      "type": "evidence",
+                      "description": "tests/test-runs/build6/evidence/TC-CAT-001_build6_pass.png"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1831ea6477b372c4fd50-82a9cdb2681cf1b3a1e5",
+          "file": "functional/TC-CAT-001.spec.ts",
+          "line": 15,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "functional\\TC-CLEAR-001.spec.ts",
+      "file": "functional/TC-CLEAR-001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-CLEAR-001 Clear resets the answer, error and Integers only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "requirements",
+                  "description": "FR-CLEAR-01"
+                },
+                {
+                  "type": "evidence",
+                  "description": "tests/test-runs/build6/evidence/TC-CLEAR-001_build6_pass.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1884,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "S1: Clear after an answer (10 / 4, Integers only checked)",
+                      "duration": 1485
+                    },
+                    {
+                      "title": "S2: Clear after an input error (abc + 3)",
+                      "duration": 136
+                    }
+                  ],
+                  "startTime": "2026-12-03T09:35:35.006Z",
+                  "annotations": [
+                    {
+                      "type": "requirements",
+                      "description": "FR-CLEAR-01"
+                    },
+                    {
+                      "type": "evidence",
+                      "description": "tests/test-runs/build6/evidence/TC-CLEAR-001_build6_pass.png"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5ad8cbd62689c313cb61-b01cc3ca78bf08a4a0e1",
+          "file": "functional/TC-CLEAR-001.spec.ts",
+          "line": 20,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "functional\\TC-DIV-001.spec.ts",
+      "file": "functional/TC-DIV-001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-DIV-001 Divide two numbers, including divide by zero",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "requirements",
+                  "description": "FR-DIV-01, FR-DIV-02"
+                },
+                {
+                  "type": "evidence",
+                  "description": "tests/test-runs/build6/evidence/TC-DIV-001_build6_fail.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 3981,
+                  "error": {
+                    "message": "Error: error message for 10 / 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Divide by zero error!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m",
+                    "stack": "Error: error message for 10 / 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Divide by zero error!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:29:72\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:26:5",
+                    "location": {
+                      "file": "D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts",
+                      "column": 72,
+                      "line": 29
+                    },
+                    "snippet": " \u001b[90m 27 |\u001b[39m       \u001b[36mawait\u001b[39m openCalculator(page)\u001b[33m;\u001b[39m \u001b[90m// fresh page per row\u001b[39m\n \u001b[90m 28 |\u001b[39m       \u001b[36mconst\u001b[39m { answer\u001b[33m,\u001b[39m error } \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m calculate(page\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mfirst\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39msecond\u001b[33m,\u001b[39m \u001b[32m'Divide'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(error\u001b[33m,\u001b[39m \u001b[32m`error message for ${r.first} / ${r.second}`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'Divide by zero error!'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m       \u001b[90m// \"No numeric answer\": no digits, Infinity or NaN in the Answer field.\u001b[39m\n \u001b[90m 31 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(answer\u001b[33m,\u001b[39m \u001b[32m`answer for ${r.first} / ${r.second} must not be numeric`\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m/\\d|Infinity|NaN/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m     })\u001b[33m;\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts",
+                        "column": 72,
+                        "line": 29
+                      },
+                      "message": "Error: error message for 10 / 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Divide by zero error!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n\n  27 |       await openCalculator(page); // fresh page per row\n  28 |       const { answer, error } = await calculate(page, r.first, r.second, 'Divide', false);\n> 29 |       expect.soft(error, `error message for ${r.first} / ${r.second}`).toBe('Divide by zero error!');\n     |                                                                        ^\n  30 |       // \"No numeric answer\": no digits, Infinity or NaN in the Answer field.\n  31 |       expect.soft(answer, `answer for ${r.first} / ${r.second} must not be numeric`).not.toMatch(/\\d|Infinity|NaN/);\n  32 |     });\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:29:72\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:26:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts",
+                        "column": 90,
+                        "line": 31
+                      },
+                      "message": "Error: answer for 10 / 0 must not be numeric\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/\\d|Infinity|NaN/\u001b[39m\nReceived string:      \u001b[31m\"\u001b[7mInfinity\u001b[27m\"\u001b[39m\n\n  29 |       expect.soft(error, `error message for ${r.first} / ${r.second}`).toBe('Divide by zero error!');\n  30 |       // \"No numeric answer\": no digits, Infinity or NaN in the Answer field.\n> 31 |       expect.soft(answer, `answer for ${r.first} / ${r.second} must not be numeric`).not.toMatch(/\\d|Infinity|NaN/);\n     |                                                                                          ^\n  32 |     });\n  33 |   }\n  34 | });\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:31:90\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:26:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts",
+                        "column": 72,
+                        "line": 29
+                      },
+                      "message": "Error: error message for 0 / 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Divide by zero error!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n\n  27 |       await openCalculator(page); // fresh page per row\n  28 |       const { answer, error } = await calculate(page, r.first, r.second, 'Divide', false);\n> 29 |       expect.soft(error, `error message for ${r.first} / ${r.second}`).toBe('Divide by zero error!');\n     |                                                                        ^\n  30 |       // \"No numeric answer\": no digits, Infinity or NaN in the Answer field.\n  31 |       expect.soft(answer, `answer for ${r.first} / ${r.second} must not be numeric`).not.toMatch(/\\d|Infinity|NaN/);\n  32 |     });\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:29:72\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:26:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts",
+                        "column": 90,
+                        "line": 31
+                      },
+                      "message": "Error: answer for 0 / 0 must not be numeric\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/\\d|Infinity|NaN/\u001b[39m\nReceived string:      \u001b[31m\"\u001b[7mNaN\u001b[27m\"\u001b[39m\n\n  29 |       expect.soft(error, `error message for ${r.first} / ${r.second}`).toBe('Divide by zero error!');\n  30 |       // \"No numeric answer\": no digits, Infinity or NaN in the Answer field.\n> 31 |       expect.soft(answer, `answer for ${r.first} / ${r.second} must not be numeric`).not.toMatch(/\\d|Infinity|NaN/);\n     |                                                                                          ^\n  32 |     });\n  33 |   }\n  34 | });\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:31:90\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:26:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts",
+                        "column": 72,
+                        "line": 29
+                      },
+                      "message": "Error: error message for -10 / 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Divide by zero error!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n\n  27 |       await openCalculator(page); // fresh page per row\n  28 |       const { answer, error } = await calculate(page, r.first, r.second, 'Divide', false);\n> 29 |       expect.soft(error, `error message for ${r.first} / ${r.second}`).toBe('Divide by zero error!');\n     |                                                                        ^\n  30 |       // \"No numeric answer\": no digits, Infinity or NaN in the Answer field.\n  31 |       expect.soft(answer, `answer for ${r.first} / ${r.second} must not be numeric`).not.toMatch(/\\d|Infinity|NaN/);\n  32 |     });\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:29:72\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:26:5"
+                    },
+                    {
+                      "location": {
+                        "file": "D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts",
+                        "column": 90,
+                        "line": 31
+                      },
+                      "message": "Error: answer for -10 / 0 must not be numeric\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mnot\u001b[2m.\u001b[22mtoMatch\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m)\u001b[22m\n\nExpected pattern: not \u001b[32m/\\d|Infinity|NaN/\u001b[39m\nReceived string:      \u001b[31m\"-\u001b[7mInfinity\u001b[27m\"\u001b[39m\n\n  29 |       expect.soft(error, `error message for ${r.first} / ${r.second}`).toBe('Divide by zero error!');\n  30 |       // \"No numeric answer\": no digits, Infinity or NaN in the Answer field.\n> 31 |       expect.soft(answer, `answer for ${r.first} / ${r.second} must not be numeric`).not.toMatch(/\\d|Infinity|NaN/);\n     |                                                                                          ^\n  32 |     });\n  33 |   }\n  34 | });\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:31:90\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:26:5"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "10 Divide 4 = 2.5",
+                      "duration": 924
+                    },
+                    {
+                      "title": "10 Divide 0 -> \"Divide by zero error!\"",
+                      "duration": 1058,
+                      "error": {
+                        "message": "Error: error message for 10 / 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Divide by zero error!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m",
+                        "stack": "Error: error message for 10 / 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Divide by zero error!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:29:72\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:26:5",
+                        "location": {
+                          "file": "D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts",
+                          "column": 72,
+                          "line": 29
+                        },
+                        "snippet": " \u001b[90m 27 |\u001b[39m       \u001b[36mawait\u001b[39m openCalculator(page)\u001b[33m;\u001b[39m \u001b[90m// fresh page per row\u001b[39m\n \u001b[90m 28 |\u001b[39m       \u001b[36mconst\u001b[39m { answer\u001b[33m,\u001b[39m error } \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m calculate(page\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mfirst\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39msecond\u001b[33m,\u001b[39m \u001b[32m'Divide'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(error\u001b[33m,\u001b[39m \u001b[32m`error message for ${r.first} / ${r.second}`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'Divide by zero error!'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m       \u001b[90m// \"No numeric answer\": no digits, Infinity or NaN in the Answer field.\u001b[39m\n \u001b[90m 31 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(answer\u001b[33m,\u001b[39m \u001b[32m`answer for ${r.first} / ${r.second} must not be numeric`\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m/\\d|Infinity|NaN/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m     })\u001b[33m;\u001b[39m"
+                      }
+                    },
+                    {
+                      "title": "0 Divide 0 -> \"Divide by zero error!\"",
+                      "duration": 863,
+                      "error": {
+                        "message": "Error: error message for 0 / 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Divide by zero error!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m",
+                        "stack": "Error: error message for 0 / 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Divide by zero error!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:29:72\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:26:5",
+                        "location": {
+                          "file": "D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts",
+                          "column": 72,
+                          "line": 29
+                        },
+                        "snippet": " \u001b[90m 27 |\u001b[39m       \u001b[36mawait\u001b[39m openCalculator(page)\u001b[33m;\u001b[39m \u001b[90m// fresh page per row\u001b[39m\n \u001b[90m 28 |\u001b[39m       \u001b[36mconst\u001b[39m { answer\u001b[33m,\u001b[39m error } \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m calculate(page\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mfirst\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39msecond\u001b[33m,\u001b[39m \u001b[32m'Divide'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(error\u001b[33m,\u001b[39m \u001b[32m`error message for ${r.first} / ${r.second}`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'Divide by zero error!'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m       \u001b[90m// \"No numeric answer\": no digits, Infinity or NaN in the Answer field.\u001b[39m\n \u001b[90m 31 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(answer\u001b[33m,\u001b[39m \u001b[32m`answer for ${r.first} / ${r.second} must not be numeric`\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m/\\d|Infinity|NaN/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m     })\u001b[33m;\u001b[39m"
+                      }
+                    },
+                    {
+                      "title": "-10 Divide 0 -> \"Divide by zero error!\"",
+                      "duration": 865,
+                      "error": {
+                        "message": "Error: error message for -10 / 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Divide by zero error!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m",
+                        "stack": "Error: error message for -10 / 0\n\n\u001b[2mexpect(\u001b[22m\u001b[31mreceived\u001b[39m\u001b[2m).\u001b[22mtoBe\u001b[2m(\u001b[22m\u001b[32mexpected\u001b[39m\u001b[2m) // Object.is equality\u001b[22m\n\nExpected: \u001b[32m\"Divide by zero error!\"\u001b[39m\nReceived: \u001b[31m\"\"\u001b[39m\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:29:72\n    at D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts:26:5",
+                        "location": {
+                          "file": "D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts",
+                          "column": 72,
+                          "line": 29
+                        },
+                        "snippet": " \u001b[90m 27 |\u001b[39m       \u001b[36mawait\u001b[39m openCalculator(page)\u001b[33m;\u001b[39m \u001b[90m// fresh page per row\u001b[39m\n \u001b[90m 28 |\u001b[39m       \u001b[36mconst\u001b[39m { answer\u001b[33m,\u001b[39m error } \u001b[33m=\u001b[39m \u001b[36mawait\u001b[39m calculate(page\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39mfirst\u001b[33m,\u001b[39m r\u001b[33m.\u001b[39msecond\u001b[33m,\u001b[39m \u001b[32m'Divide'\u001b[39m\u001b[33m,\u001b[39m \u001b[36mfalse\u001b[39m)\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 29 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(error\u001b[33m,\u001b[39m \u001b[32m`error message for ${r.first} / ${r.second}`\u001b[39m)\u001b[33m.\u001b[39mtoBe(\u001b[32m'Divide by zero error!'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m    |\u001b[39m                                                                        \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 30 |\u001b[39m       \u001b[90m// \"No numeric answer\": no digits, Infinity or NaN in the Answer field.\u001b[39m\n \u001b[90m 31 |\u001b[39m       expect\u001b[33m.\u001b[39msoft(answer\u001b[33m,\u001b[39m \u001b[32m`answer for ${r.first} / ${r.second} must not be numeric`\u001b[39m)\u001b[33m.\u001b[39mnot\u001b[33m.\u001b[39mtoMatch(\u001b[35m/\\d|Infinity|NaN/\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 32 |\u001b[39m     })\u001b[33m;\u001b[39m"
+                      }
+                    }
+                  ],
+                  "startTime": "2026-12-03T09:35:36.898Z",
+                  "annotations": [
+                    {
+                      "type": "requirements",
+                      "description": "FR-DIV-01, FR-DIV-02"
+                    },
+                    {
+                      "type": "evidence",
+                      "description": "tests/test-runs/build6/evidence/TC-DIV-001_build6_fail.png"
+                    }
+                  ],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "D:\\VB2\\KTPM\\HW02\\test-results\\build6-functional\\functional-TC-DIV-001-TC-D-8b5ac-rs-including-divide-by-zero-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "D:\\VB2\\KTPM\\HW02\\tests\\test-scripts\\functional\\TC-DIV-001.spec.ts",
+                    "column": 72,
+                    "line": 29
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "0170947a3e6ce3e8c611-bcca11b54c567e029765",
+          "file": "functional/TC-DIV-001.spec.ts",
+          "line": 15,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "functional\\TC-INPUT-001.spec.ts",
+      "file": "functional/TC-INPUT-001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-INPUT-001 Reject non-numeric input for arithmetic operations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "requirements",
+                  "description": "FR-INPUT-01"
+                },
+                {
+                  "type": "evidence",
+                  "description": "tests/test-runs/build6/evidence/TC-INPUT-001_build6_pass.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1283,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "abc Add 3 -> \"Number 1 is not a number\"",
+                      "duration": 686
+                    },
+                    {
+                      "title": "1,5 Multiply 2 -> \"Number 1 is not a number\"",
+                      "duration": 113
+                    },
+                    {
+                      "title": "4 Subtract abc -> \"Number 2 is not a number\"",
+                      "duration": 98
+                    },
+                    {
+                      "title": "8 Divide abc -> \"Number 2 is not a number\"",
+                      "duration": 98
+                    }
+                  ],
+                  "startTime": "2026-12-03T09:35:41.307Z",
+                  "annotations": [
+                    {
+                      "type": "requirements",
+                      "description": "FR-INPUT-01"
+                    },
+                    {
+                      "type": "evidence",
+                      "description": "tests/test-runs/build6/evidence/TC-INPUT-001_build6_pass.png"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a38bdbe48ff1e866429c-2dab73246e17a81cc6c5",
+          "file": "functional/TC-INPUT-001.spec.ts",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "functional\\TC-INT-001.spec.ts",
+      "file": "functional/TC-INT-001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-INT-001 Integers only cuts the answer toward zero",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "requirements",
+                  "description": "FR-INT-01"
+                },
+                {
+                  "type": "evidence",
+                  "description": "tests/test-runs/build6/evidence/TC-INT-001_build6_pass.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3371,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "R1: 10 Divide 4, integers only false = 2.5",
+                      "duration": 637
+                    },
+                    {
+                      "title": "R2: 10 Divide 4, integers only true = 2",
+                      "duration": 796
+                    },
+                    {
+                      "title": "R3: 7.9 Add 2, integers only true = 9",
+                      "duration": 834
+                    },
+                    {
+                      "title": "R4: -5 Divide 2, integers only true = -2",
+                      "duration": 164
+                    },
+                    {
+                      "title": "R5: -7.5 Add 1, integers only true = -6",
+                      "duration": 86
+                    }
+                  ],
+                  "startTime": "2026-12-03T09:35:42.667Z",
+                  "annotations": [
+                    {
+                      "type": "requirements",
+                      "description": "FR-INT-01"
+                    },
+                    {
+                      "type": "evidence",
+                      "description": "tests/test-runs/build6/evidence/TC-INT-001_build6_pass.png"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7789093384685a9361c4-4d9a0ae0d4696e7333b0",
+          "file": "functional/TC-INT-001.spec.ts",
+          "line": 16,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "functional\\TC-MUL-001.spec.ts",
+      "file": "functional/TC-MUL-001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-MUL-001 Multiply two numbers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "requirements",
+                  "description": "FR-MUL-01"
+                },
+                {
+                  "type": "evidence",
+                  "description": "tests/test-runs/build6/evidence/TC-MUL-001_build6_pass.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1897,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "4 Multiply 2.5 = 10",
+                      "duration": 718
+                    },
+                    {
+                      "title": "-3 Multiply 4 = -12",
+                      "duration": 327
+                    }
+                  ],
+                  "startTime": "2026-12-03T09:35:46.047Z",
+                  "annotations": [
+                    {
+                      "type": "requirements",
+                      "description": "FR-MUL-01"
+                    },
+                    {
+                      "type": "evidence",
+                      "description": "tests/test-runs/build6/evidence/TC-MUL-001_build6_pass.png"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50e4f3cd6440b323e8ae-e8c3556556f30d5c8537",
+          "file": "functional/TC-MUL-001.spec.ts",
+          "line": 14,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "functional\\TC-SUB-001.spec.ts",
+      "file": "functional/TC-SUB-001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-SUB-001 Subtract two numbers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "requirements",
+                  "description": "FR-SUB-01"
+                },
+                {
+                  "type": "evidence",
+                  "description": "tests/test-runs/build6/evidence/TC-SUB-001_build6_pass.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 1,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1365,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "2 Subtract 3 = -1",
+                      "duration": 354
+                    },
+                    {
+                      "title": "1.5 Subtract 0.2 = 1.3",
+                      "duration": 230
+                    }
+                  ],
+                  "startTime": "2026-12-03T09:35:47.955Z",
+                  "annotations": [
+                    {
+                      "type": "requirements",
+                      "description": "FR-SUB-01"
+                    },
+                    {
+                      "type": "evidence",
+                      "description": "tests/test-runs/build6/evidence/TC-SUB-001_build6_pass.png"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b17c29aeec0a28c82881-ed4a9104dd1fd4516627",
+          "file": "functional/TC-SUB-001.spec.ts",
+          "line": 13,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T09:35:28.707Z",
+    "duration": 20668.793,
+    "expected": 7,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

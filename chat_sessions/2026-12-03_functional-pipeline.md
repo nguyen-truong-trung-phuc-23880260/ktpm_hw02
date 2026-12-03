@@ -10,7 +10,7 @@
 | Human | <student name> |
 | Phase / task | 3–5. Functional area pipeline: test cases → scripts → run on Build 6 and Prototype → draft bugs (gated) |
 | Related IDs | FR-ADD-01, FR-SUB-01, FR-MUL-01, FR-DIV-01, FR-DIV-02, FR-INPUT-01, FR-CAT-01, FR-INT-01, FR-CLEAR-01, TC-ADD-001, TC-SUB-001, TC-MUL-001, TC-DIV-001, TC-INPUT-001, TC-CAT-001, TC-INT-001, TC-CLEAR-001 |
-| Files created / changed | `chat_sessions/2026-12-03_functional-pipeline.md` (created), `chat_sessions/README.md` (index row), `tests/test-cases/functional/TC-*.md` (8 created), `playwright.config.ts`, `tests/test-scripts/run.js`, `tests/test-scripts/_helpers.ts` (created, shared), `tests/test-scripts/functional/TC-*.spec.ts` (8 created) |
+| Files created / changed | `chat_sessions/2026-12-03_functional-pipeline.md` (created), `chat_sessions/README.md` (index row), `tests/test-cases/functional/TC-*.md` (8 created), `playwright.config.ts`, `tests/test-scripts/run.js`, `tests/test-scripts/_helpers.ts` (created, shared), `tests/test-scripts/functional/TC-*.spec.ts` (8 created); evidence of the functional run in `tests/test-runs/build6/evidence/` and `tests/test-runs/prototype/evidence/` |
 
 ## Session summary
 *(filled at the end of the session)*
@@ -196,3 +196,71 @@ The conventions follow the `hw02-automate-test-area` skill: each test title star
 - Tools used: two read-only headless Chromium scripts (in the session scratchpad, not in the project) on the SUT page only: dumped control ids/option values with Prototype and Build 6 selected (identical), and the page's inline script text (read to design the wait; contains build hints, not used as evidence); wrote the files below; syntax check (`node --experimental-strip-types --check`, all exit 0); `playwright test --list --reporter=list` (8 tests, no files written).
 - Files created / changed: `playwright.config.ts`, `tests/test-scripts/run.js`, `tests/test-scripts/_helpers.ts`, `tests/test-scripts/functional/TC-ADD-001.spec.ts`, `TC-SUB-001.spec.ts`, `TC-MUL-001.spec.ts`, `TC-DIV-001.spec.ts`, `TC-INPUT-001.spec.ts`, `TC-CAT-001.spec.ts`, `TC-INT-001.spec.ts`, `TC-CLEAR-001.spec.ts` (all created); this log.
 - Evidence produced: none (no test run).
+
+---
+
+## Turn 4
+**Time:** 2026-12-03 16:36 (UTC+07) · **Model:** Claude Sonnet 5.5
+
+### Prompt (human, verbatim)
+````text
+1. I approve them all
+2. it's correct
+3. okay, run both
+
+approve gate 2
+````
+
+### Response (AI, verbatim)
+````markdown
+GATE 3 – Results
+
+Your gate 2 answers: you approved all the scripts and the shared files, the FR-DIV-02 reading is correct, and I may run both builds.
+
+**Run:** `node tests/test-scripts/run.js --build=both --area=functional`, executed once on 2026-12-03 at about 16:35 (UTC+07). Headless Chromium (Playwright 1.65.2), Windows 10, 1 worker, 0 retries. One run per build, no re-runs.
+
+| Build | Passed | Failed | Skipped | Duration |
+|---|---|---|---|---|
+| Build 6 | 7 | 1 (TC-DIV-001) | 0 | 20.7 s |
+| Prototype | 8 | 0 | 0 | 18.6 s |
+
+**Failure details, Build 6, TC-DIV-001.** Row 1 (10 ÷ 4 = 2.5) passed. All 3 divide-by-zero rows failed:
+
+| Input | Expected | Actual on Build 6 | Prototype |
+|---|---|---|---|
+| 10 ÷ 0 | "Divide by zero error!", no numeric answer | no error message; Answer `Infinity` | Pass |
+| 0 ÷ 0 | same | no error message; Answer `NaN` | Pass |
+| -10 ÷ 0 | same | no error message; Answer `-Infinity` | Pass |
+
+**Triage (R-02 checked):** I read the markup read-only with both builds selected at stage 2, and the ids are identical. The failure is not a wait or selector problem: the script read real values (`Infinity`/`NaN`/`-Infinity`) from `#numberAnswerField`. The same script passes on Prototype.
+
+| TC | Build 6 | Prototype | Call (AI proposal, needs your confirmation) |
+|---|---|---|---|
+| TC-DIV-001 (FR-DIV-02) | Fail | Pass | **Defect candidate** in Build 6: divide by zero is not detected, so the page shows Infinity/NaN instead of the error. One root cause for all 3 rows |
+| other 7 TCs | Pass | Pass | no issue |
+
+No script problems, no environment problems, and no script fixes, so nothing needed a re-run.
+
+**Side observation (not a test result of this case):** on Build 6 the page unlocked after the zero division and showed the answer. On Prototype it stays locked after the error (known, NFR-USA-03, usability area).
+
+**Evidence:**
+- `tests/test-runs/build6/evidence/`: `TC-*-001_build6_pass.png` (7), `TC-DIV-001_build6_fail.png` (shows -10 ÷ 0 → `-Infinity`, the last row), `results-build6-functional.json`, `playwright-report-build6-functional/`.
+- `tests/test-runs/prototype/evidence/`: `TC-*-001_prototype_pass.png` (8), `results-prototype-functional.json`, `playwright-report-prototype-functional/`.
+
+I wrote no `RUN-*.md` and changed no test-case status, because you did not ask for it.
+
+**Decisions needed**
+1. Do you confirm TC-DIV-001 on Build 6 as a **defect**, with one root cause (divide by zero not handled), so that I draft one bug at stage 4?
+2. Do you confirm "no issue" for the 7 passing cases on both builds?
+3. Should I write the results into an `## Functional` section of `tests/test-runs/build6/RUN-01-build6.md` and `tests/test-runs/prototype/RUN-02-prototype.md` (from the template), or leave that to you?
+
+**To continue:** reply "approve gate 3" (with answers to 1–3), or list changes.
+
+*Main chat: relay this report to the student unchanged and send back their reply word for word.*
+````
+
+### AI actions
+- Relay note from the main chat: reply relayed unchanged; proceed to Stage 3 (one run on Build 6, one on Prototype) and stop at GATE 3.
+- Tools used: `node tests/test-scripts/run.js --build=both --area=functional` (one run per build, live SUT page only); read both results JSON files (stats: build6 7 expected / 1 unexpected; prototype 8 expected); viewed `TC-DIV-001_build6_fail.png`.
+- Files created / changed: evidence only (see below); this log.
+- Evidence produced: `tests/test-runs/build6/evidence/` 8 screenshots, `results-build6-functional.json`, `playwright-report-build6-functional/`; `tests/test-runs/prototype/evidence/` 8 screenshots, `results-prototype-functional.json`, `playwright-report-prototype-functional/`.

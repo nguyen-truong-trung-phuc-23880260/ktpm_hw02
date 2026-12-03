@@ -1,0 +1,724 @@
+{
+  "config": {
+    "argv": [
+      "C:\\Program Files\\nodejs\\node.exe",
+      "D:\\VB2\\KTPM\\HW02\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/test-scripts/functional/"
+    ],
+    "configFile": "D:\\VB2\\KTPM\\HW02\\playwright.config.ts",
+    "rootDir": "D:/VB2/KTPM/HW02/tests/test-scripts",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": false,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "D:/VB2/KTPM/HW02/test-results/prototype-functional",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "D:/VB2/KTPM/HW02/tests/test-scripts",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.spec.ts"
+        ],
+        "timeout": 90000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "D:\\VB2\\KTPM\\HW02\\test-results\\prototype-functional",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "D:\\VB2\\KTPM\\HW02\\tests\\test-scripts",
+        "snapshotDir": "D:\\VB2\\KTPM\\HW02\\tests\\test-scripts",
+        "testIgnore": [],
+        "testMatch": "**/*.spec.ts",
+        "timeout": 90000,
+        "use": {
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium",
+          "headless": true,
+          "trace": "off",
+          "screenshot": "off"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list",
+        null
+      ],
+      [
+        "json",
+        {
+          "outputFile": "tests/test-runs/prototype/evidence/results-prototype-functional.json"
+        }
+      ],
+      [
+        "html",
+        {
+          "outputFolder": "tests/test-runs/prototype/evidence/playwright-report-prototype-functional",
+          "open": "never"
+        }
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.2",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "functional\\TC-ADD-001.spec.ts",
+      "file": "functional/TC-ADD-001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-ADD-001 Add two numbers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "requirements",
+                  "description": "FR-ADD-01"
+                },
+                {
+                  "type": "evidence",
+                  "description": "tests/test-runs/prototype/evidence/TC-ADD-001_prototype_pass.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2712,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "2 Add 3 = 5",
+                      "duration": 970
+                    },
+                    {
+                      "title": "1.5 Add 2.25 = 3.75",
+                      "duration": 507
+                    },
+                    {
+                      "title": "-5 Add 3 = -2",
+                      "duration": 357
+                    }
+                  ],
+                  "startTime": "2026-12-03T09:35:50.320Z",
+                  "annotations": [
+                    {
+                      "type": "requirements",
+                      "description": "FR-ADD-01"
+                    },
+                    {
+                      "type": "evidence",
+                      "description": "tests/test-runs/prototype/evidence/TC-ADD-001_prototype_pass.png"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "657dc115696e952ee841-aae45ed8fc99406560bf",
+          "file": "functional/TC-ADD-001.spec.ts",
+          "line": 14,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "functional\\TC-CAT-001.spec.ts",
+      "file": "functional/TC-CAT-001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-CAT-001 Concatenate joins the inputs as text",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "requirements",
+                  "description": "FR-CAT-01"
+                },
+                {
+                  "type": "evidence",
+                  "description": "tests/test-runs/prototype/evidence/TC-CAT-001_prototype_pass.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 3407,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "ab . cd = abcd",
+                      "duration": 567
+                    },
+                    {
+                      "title": "1 . 2 = 12",
+                      "duration": 983
+                    },
+                    {
+                      "title": "-1 . 2 = -12",
+                      "duration": 462
+                    },
+                    {
+                      "title": "abc . x = abcx",
+                      "duration": 589
+                    }
+                  ],
+                  "startTime": "2026-12-03T09:35:53.110Z",
+                  "annotations": [
+                    {
+                      "type": "requirements",
+                      "description": "FR-CAT-01"
+                    },
+                    {
+                      "type": "evidence",
+                      "description": "tests/test-runs/prototype/evidence/TC-CAT-001_prototype_pass.png"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "1831ea6477b372c4fd50-82a9cdb2681cf1b3a1e5",
+          "file": "functional/TC-CAT-001.spec.ts",
+          "line": 15,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "functional\\TC-CLEAR-001.spec.ts",
+      "file": "functional/TC-CLEAR-001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-CLEAR-001 Clear resets the answer, error and Integers only",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "requirements",
+                  "description": "FR-CLEAR-01"
+                },
+                {
+                  "type": "evidence",
+                  "description": "tests/test-runs/prototype/evidence/TC-CLEAR-001_prototype_pass.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1208,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "S1: Clear after an answer (10 / 4, Integers only checked)",
+                      "duration": 787
+                    },
+                    {
+                      "title": "S2: Clear after an input error (abc + 3)",
+                      "duration": 149
+                    }
+                  ],
+                  "startTime": "2026-12-03T09:35:56.527Z",
+                  "annotations": [
+                    {
+                      "type": "requirements",
+                      "description": "FR-CLEAR-01"
+                    },
+                    {
+                      "type": "evidence",
+                      "description": "tests/test-runs/prototype/evidence/TC-CLEAR-001_prototype_pass.png"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "5ad8cbd62689c313cb61-b01cc3ca78bf08a4a0e1",
+          "file": "functional/TC-CLEAR-001.spec.ts",
+          "line": 20,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "functional\\TC-DIV-001.spec.ts",
+      "file": "functional/TC-DIV-001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-DIV-001 Divide two numbers, including divide by zero",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "requirements",
+                  "description": "FR-DIV-01, FR-DIV-02"
+                },
+                {
+                  "type": "evidence",
+                  "description": "tests/test-runs/prototype/evidence/TC-DIV-001_prototype_pass.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1693,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "10 Divide 4 = 2.5",
+                      "duration": 1107
+                    },
+                    {
+                      "title": "10 Divide 0 -> \"Divide by zero error!\"",
+                      "duration": 101
+                    },
+                    {
+                      "title": "0 Divide 0 -> \"Divide by zero error!\"",
+                      "duration": 97
+                    },
+                    {
+                      "title": "-10 Divide 0 -> \"Divide by zero error!\"",
+                      "duration": 98
+                    }
+                  ],
+                  "startTime": "2026-12-03T09:35:57.744Z",
+                  "annotations": [
+                    {
+                      "type": "requirements",
+                      "description": "FR-DIV-01, FR-DIV-02"
+                    },
+                    {
+                      "type": "evidence",
+                      "description": "tests/test-runs/prototype/evidence/TC-DIV-001_prototype_pass.png"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "0170947a3e6ce3e8c611-bcca11b54c567e029765",
+          "file": "functional/TC-DIV-001.spec.ts",
+          "line": 15,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "functional\\TC-INPUT-001.spec.ts",
+      "file": "functional/TC-INPUT-001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-INPUT-001 Reject non-numeric input for arithmetic operations",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "requirements",
+                  "description": "FR-INPUT-01"
+                },
+                {
+                  "type": "evidence",
+                  "description": "tests/test-runs/prototype/evidence/TC-INPUT-001_prototype_pass.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1246,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "abc Add 3 -> \"Number 1 is not a number\"",
+                      "duration": 642
+                    },
+                    {
+                      "title": "1,5 Multiply 2 -> \"Number 1 is not a number\"",
+                      "duration": 95
+                    },
+                    {
+                      "title": "4 Subtract abc -> \"Number 2 is not a number\"",
+                      "duration": 102
+                    },
+                    {
+                      "title": "8 Divide abc -> \"Number 2 is not a number\"",
+                      "duration": 105
+                    }
+                  ],
+                  "startTime": "2026-12-03T09:35:59.446Z",
+                  "annotations": [
+                    {
+                      "type": "requirements",
+                      "description": "FR-INPUT-01"
+                    },
+                    {
+                      "type": "evidence",
+                      "description": "tests/test-runs/prototype/evidence/TC-INPUT-001_prototype_pass.png"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "a38bdbe48ff1e866429c-2dab73246e17a81cc6c5",
+          "file": "functional/TC-INPUT-001.spec.ts",
+          "line": 17,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "functional\\TC-INT-001.spec.ts",
+      "file": "functional/TC-INT-001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-INT-001 Integers only cuts the answer toward zero",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "requirements",
+                  "description": "FR-INT-01"
+                },
+                {
+                  "type": "evidence",
+                  "description": "tests/test-runs/prototype/evidence/TC-INT-001_prototype_pass.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4379,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "R1: 10 Divide 4, integers only false = 2.5",
+                      "duration": 269
+                    },
+                    {
+                      "title": "R2: 10 Divide 4, integers only true = 2",
+                      "duration": 754
+                    },
+                    {
+                      "title": "R3: 7.9 Add 2, integers only true = 9",
+                      "duration": 1018
+                    },
+                    {
+                      "title": "R4: -5 Divide 2, integers only true = -2",
+                      "duration": 935
+                    },
+                    {
+                      "title": "R5: -7.5 Add 1, integers only true = -6",
+                      "duration": 599
+                    }
+                  ],
+                  "startTime": "2026-12-03T09:36:00.703Z",
+                  "annotations": [
+                    {
+                      "type": "requirements",
+                      "description": "FR-INT-01"
+                    },
+                    {
+                      "type": "evidence",
+                      "description": "tests/test-runs/prototype/evidence/TC-INT-001_prototype_pass.png"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "7789093384685a9361c4-4d9a0ae0d4696e7333b0",
+          "file": "functional/TC-INT-001.spec.ts",
+          "line": 16,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "functional\\TC-MUL-001.spec.ts",
+      "file": "functional/TC-MUL-001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-MUL-001 Multiply two numbers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "requirements",
+                  "description": "FR-MUL-01"
+                },
+                {
+                  "type": "evidence",
+                  "description": "tests/test-runs/prototype/evidence/TC-MUL-001_prototype_pass.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1796,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "4 Multiply 2.5 = 10",
+                      "duration": 861
+                    },
+                    {
+                      "title": "-3 Multiply 4 = -12",
+                      "duration": 114
+                    }
+                  ],
+                  "startTime": "2026-12-03T09:36:05.093Z",
+                  "annotations": [
+                    {
+                      "type": "requirements",
+                      "description": "FR-MUL-01"
+                    },
+                    {
+                      "type": "evidence",
+                      "description": "tests/test-runs/prototype/evidence/TC-MUL-001_prototype_pass.png"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "50e4f3cd6440b323e8ae-e8c3556556f30d5c8537",
+          "file": "functional/TC-MUL-001.spec.ts",
+          "line": 14,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "functional\\TC-SUB-001.spec.ts",
+      "file": "functional/TC-SUB-001.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "TC-SUB-001 Subtract two numbers",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 90000,
+              "annotations": [
+                {
+                  "type": "requirements",
+                  "description": "FR-SUB-01"
+                },
+                {
+                  "type": "evidence",
+                  "description": "tests/test-runs/prototype/evidence/TC-SUB-001_prototype_pass.png"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1509,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "steps": [
+                    {
+                      "title": "2 Subtract 3 = -1",
+                      "duration": 591
+                    },
+                    {
+                      "title": "1.5 Subtract 0.2 = 1.3",
+                      "duration": 93
+                    }
+                  ],
+                  "startTime": "2026-12-03T09:36:06.897Z",
+                  "annotations": [
+                    {
+                      "type": "requirements",
+                      "description": "FR-SUB-01"
+                    },
+                    {
+                      "type": "evidence",
+                      "description": "tests/test-runs/prototype/evidence/TC-SUB-001_prototype_pass.png"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "b17c29aeec0a28c82881-ed4a9104dd1fd4516627",
+          "file": "functional/TC-SUB-001.spec.ts",
+          "line": 13,
+          "column": 1
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-03T09:35:49.903Z",
+    "duration": 18558.989999999998,
+    "expected": 8,
+    "skipped": 0,
+    "unexpected": 0,
+    "flaky": 0
+  }
+}
