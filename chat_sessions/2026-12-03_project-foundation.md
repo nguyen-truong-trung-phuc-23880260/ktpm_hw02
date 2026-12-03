@@ -4,16 +4,16 @@
 |---|---|
 | Session name | 2026-12-03_project-foundation *(same as the file name)* |
 | Started | 2026-12-03 ~14:45 (UTC+07) *(estimated: the log was created in turn 2, because the templates did not exist yet in turn 1)* |
-| Ended | 2026-12-03 15:10 (UTC+07) |
+| Ended | 2026-12-03 15:17 (UTC+07) |
 | Model(s) | Claude Sonnet 5.5 (`claude-sonnet-5-5`) |
 | Interface | Claude Code |
 | Human | <student name> |
 | Phase / task | Setup – port the `.claude/` skills/agent and CLAUDE.md from HW03 to HW02 (Basic Calculator), folder structure, templates |
 | Related IDs | R-01..R-04 (carried over from HW03) |
-| Files created / changed | `CLAUDE.md` (rewritten for HW02); `.claude/skills/hw02-session-log/SKILL.md`, `.claude/skills/hw02-test-case-writer/SKILL.md`, `.claude/skills/hw02-automate-test-area/SKILL.md` (renamed from hw03-* and rewritten); `.claude/agents/hw02-area-pipeline.md` (created, replaces hw03-area-pipeline); `.claude/skills/hw03-parallel-worktree/` (deleted); `package.json` (scripts, repo links); `.gitignore` (created); folders + `.gitkeep` in `tests/test-runs/build6/evidence/`, `tests/test-runs/prototype/evidence/`, `tests/test-scripts/`; `chat_sessions/README.md` (cleaned); Human review block removed from CLAUDE.md §4/§11, skills, agent, `chat_sessions/template.md` and the AI-audit template (turn 3); templates adapted: `requirements/template.md`, `tests/test-cases/template.md`, `tests/test-runs/template.md`, `tests/test-summary/template-*.md` (3 files); this log; fresh git repo (`git init`, first commit) |
+| Files created / changed | `CLAUDE.md` (rewritten for HW02); `.claude/skills/hw02-session-log/SKILL.md`, `.claude/skills/hw02-test-case-writer/SKILL.md`, `.claude/skills/hw02-automate-test-area/SKILL.md` (renamed from hw03-* and rewritten); `.claude/agents/hw02-area-pipeline.md` (created, replaces hw03-area-pipeline); `.claude/skills/hw03-parallel-worktree/` (deleted); `package.json` (scripts, repo links); `.gitignore` (created); folders + `.gitkeep` in `tests/test-runs/build6/evidence/`, `tests/test-runs/prototype/evidence/`, `tests/test-scripts/`; `chat_sessions/README.md` (cleaned); `tests/bugs/template.md` adapted (turn 4); Human review block removed from CLAUDE.md §4/§11, skills, agent, `chat_sessions/template.md` and the AI-audit template (turn 3); templates adapted: `requirements/template.md`, `tests/test-cases/template.md`, `tests/test-runs/template.md`, `tests/test-summary/template-*.md` (3 files); this log; fresh git repo (`git init`, first commit) |
 
 ## Session summary
-The student copied `.claude/` from the HW03 project and asked to adapt it to HW02 (SUT: Basic Calculator, builds selected on one page), with requirements and test cases capped to keep the review load small. After four clarifying questions (fresh git repo, builds Prototype + Build 6, small caps, drop worktrees), the AI rewrote CLAUDE.md (incl. new §2a scope caps), ported three skills and the pipeline agent, removed the worktree skill, created the folder structure and listed the templates to copy. In turn 2 the AI cleaned the session index, adapted the copied templates to Build 6 / Prototype, and wrote this log. `tests/bugs/template.md` and `prompts.md` were not copied yet. In turn 3 the student had the per-turn Human review block removed from the whole repo, because they review every step at the gates.
+The student copied `.claude/` from the HW03 project and asked to adapt it to HW02 (SUT: Basic Calculator, builds selected on one page), with requirements and test cases capped to keep the review load small. After four clarifying questions (fresh git repo, builds Prototype + Build 6, small caps, drop worktrees), the AI rewrote CLAUDE.md (incl. new §2a scope caps), ported three skills and the pipeline agent, removed the worktree skill, created the folder structure and listed the templates to copy. In turn 2 the AI cleaned the session index, adapted the copied templates to Build 6 / Prototype, and wrote this log. `tests/bugs/template.md` and `prompts.md` were not copied yet. In turn 3 the student had the per-turn Human review block removed from the whole repo, because they review every step at the gates. In turn 4 the bug template (copied by the student) was adapted to Build 6 / Prototype.
 
 ## Skill / rule candidates
 | Type | Proposed name / rule text | Why this session qualifies | Human decision |
@@ -204,4 +204,36 @@ I removed the per-turn **Human review** block from the whole repo and committed 
 ### AI actions
 - Tools used: Grep (find every Human review / Pending mention), Bash + Python (exact-match edits), git commit.
 - Files created / changed: `CLAUDE.md`, `.claude/skills/hw02-session-log/SKILL.md`, `.claude/skills/hw02-test-case-writer/SKILL.md`, `.claude/agents/hw02-area-pipeline.md`, `chat_sessions/template.md`, `tests/test-summary/template-ai-audit-report.md`, this log.
+- Evidence produced: none.
+
+---
+
+## Turn 4
+**Time:** 2026-12-03 15:16 (UTC+07) · **Model:** Claude Sonnet 5.5
+
+### Prompt (human, verbatim)
+````text
+yes adapt the bugs template
+````
+
+### Response (AI, verbatim)
+````markdown
+I adapted `tests/bugs/template.md` to Build 6 / Prototype and committed it.
+
+| Part | Before | Now |
+|---|---|---|
+| Found in | Buggy build – nodejs1 URL | Build 6, with the calculator URL and Build selector = 6 |
+| Found in run | `RUN-01-buggy` | `RUN-01-build6` |
+| Status | New | New → Confirmed / Also on Prototype / Rejected (CLAUDE.md §10) |
+| Preconditions / Steps | Generic | Calculator steps: numbers, operation, Integers only, Calculate |
+| Expected result source | requirement / assumed expectation | Also allows "Prototype behaviour" |
+| Evidence path | `<build>-build/evidence/` | `build6/evidence/` |
+| Re-test on fixed build | Fixed / Not Fixed table | **Check on Prototype**: same steps on Prototype, showing whether the defect is specific to Build 6 |
+
+I also added a reminder at the top: one bug per root cause, at most 10 bug reports in the project.
+````
+
+### AI actions
+- Tools used: Bash (read and rewrite the template, `date`), git commit.
+- Files created / changed: `tests/bugs/template.md`, `chat_sessions/README.md` (outcome), this log.
 - Evidence produced: none.
