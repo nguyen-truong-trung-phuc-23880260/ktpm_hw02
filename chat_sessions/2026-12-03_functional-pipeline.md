@@ -10,7 +10,7 @@
 | Human | <student name> |
 | Phase / task | 3–5. Functional area pipeline: test cases → scripts → run on Build 6 and Prototype → draft bugs (gated) |
 | Related IDs | FR-ADD-01, FR-SUB-01, FR-MUL-01, FR-DIV-01, FR-DIV-02, FR-INPUT-01, FR-CAT-01, FR-INT-01, FR-CLEAR-01, TC-ADD-001, TC-SUB-001, TC-MUL-001, TC-DIV-001, TC-INPUT-001, TC-CAT-001, TC-INT-001, TC-CLEAR-001 |
-| Files created / changed | `chat_sessions/2026-12-03_functional-pipeline.md` (created), `chat_sessions/README.md` (index row), `tests/test-cases/functional/TC-*.md` (8 created) |
+| Files created / changed | `chat_sessions/2026-12-03_functional-pipeline.md` (created), `chat_sessions/README.md` (index row), `tests/test-cases/functional/TC-*.md` (8 created), `playwright.config.ts`, `tests/test-scripts/run.js`, `tests/test-scripts/_helpers.ts` (created, shared), `tests/test-scripts/functional/TC-*.spec.ts` (8 created) |
 
 ## Session summary
 *(filled at the end of the session)*
@@ -132,3 +132,67 @@ Nothing has been executed; these are drafts for your review.
 - Tools used: read `tests/test-cases/template.md`, `requirements/feature-inventory.md`; wrote 8 test case files (bash heredocs); coverage/section check script (0 missing FR IDs; the only "unknown" match was the `NFR-USA-03` cross-reference in TC-DIV-001).
 - Files created / changed: `tests/test-cases/functional/TC-ADD-001.md`, `TC-SUB-001.md`, `TC-MUL-001.md`, `TC-DIV-001.md`, `TC-INPUT-001.md`, `TC-CAT-001.md`, `TC-INT-001.md`, `TC-CLEAR-001.md` (created); this log.
 - Evidence produced: none (nothing executed).
+
+---
+
+## Turn 3
+**Time:** 2026-12-03 16:29 (UTC+07) · **Model:** Claude Sonnet 5.5
+
+### Prompt (human, verbatim)
+````text
+1. The files are approved
+2. keep them as is
+3. yes keep them
+
+approve gate 1
+````
+
+### Response (AI, verbatim)
+````markdown
+GATE 2 – Scripts
+
+Your gate 1 answers: the 8 cases are approved as written, ADD/SUB/MUL stay separate, and the convention-based rows stay.
+
+**Markup check (R-02, read-only, headless Chromium, 2026-12-03):** I opened the SUT page with Prototype (`#selectBuild` = `0`) and Build 6 (`6`) selected. The ids, element types and operation values are **the same on both builds**: `#number1Field`, `#number2Field`, `#selectOperationDropdown` (`0` Add … `4` Concatenate), `#calculateButton`, `#calculatingForm`, `#answerForm`, `#numberAnswerField`, `#integerSelect`, `#clearButton`, `#errorMsgField`. Build options: `0`=Prototype, `1`–`9`. To design the wait, I also read the page's own inline script read-only: it locks Calculate/Clear while calculating and unlocks them after a random 0–1000 ms delay. That script also holds implementation hints about the builds. I used them only to design the wait, not to set any expectation, and they are not evidence.
+
+**Scripts (8, one per test case, 8 / 8):** `tests/test-scripts/functional/`
+| Spec | Requirements | Checks (soft) |
+|---|---|---|
+| TC-ADD-001.spec.ts | FR-ADD-01 | 3 rows: answer + no error message |
+| TC-SUB-001.spec.ts | FR-SUB-01 | 2 rows: answer + no error message |
+| TC-MUL-001.spec.ts | FR-MUL-01 | 2 rows: answer + no error message |
+| TC-DIV-001.spec.ts | FR-DIV-01, FR-DIV-02 | 10/4 = 2.5; 3 zero-divisor rows on fresh pages: error "Divide by zero error!" + Answer has no digits/Infinity/NaN |
+| TC-INPUT-001.spec.ts | FR-INPUT-01 | 4 rows on fresh pages: exact error message + Answer stays empty |
+| TC-CAT-001.spec.ts | FR-CAT-01 | 4 rows: joined answer + no "is not a number" message |
+| TC-INT-001.spec.ts | FR-INT-01 | decision-table rules R1–R5: answer + no error message |
+| TC-CLEAR-001.spec.ts | FR-CLEAR-01 | S1 (after 10/4 with Integers only) and S2 (after abc+3): Answer empty, error empty, Integers only unchecked, inputs and operation kept |
+
+The conventions follow the `hw02-automate-test-area` skill: each test title starts with the TC ID, a data table runs as a loop of `test.step`s, `expect.soft` is used, the requirement IDs go in an annotation, and there is one screenshot per test, `tests/test-runs/<build>/evidence/<TC-ID>_<build>_<pass|fail>.png`. The wait after Calculate goes until the Calculate button is enabled again or an error message appears (5 s timeout). There are no fixed sleeps, and reads use a 2 s timeout.
+
+**Assumed expectations in the scripts:** TC-MUL-001 row 2 (-3 × 4 = -12, arithmetic convention) and TC-INPUT-001 rows 2–4 (not each observed on Prototype). Both have a comment in the spec, as in the test cases. TC-DIV-001 checks "no numeric answer" as "no digits, `Infinity` or `NaN`"; that is my reading of FR-DIV-02.
+
+**Shared files created (you approved this at gate 0):**
+- `playwright.config.ts`: Chromium only, 1 worker, 0 retries, 90 s test timeout. Reporters: `list`, `json` → `tests/test-runs/<build>/evidence/results-<build>-<area>.json`, `html` → `tests/test-runs/<build>/evidence/playwright-report-<build>-<area>/` (R-04). Output dir `test-results/<build>-<area>` (git-ignored).
+- `tests/test-scripts/run.js`: `--build=<build6|prototype|both> [--area=<area>]`. It sets `BUILD`/`AREA` and runs one run per build, one after the other.
+- `tests/test-scripts/_helpers.ts`: open the page and select the build, fill, calculate and wait, read the answer/error, annotate, save evidence. It is generic, so the other areas can reuse it.
+- `package.json`: not changed. The existing `test:build6/prototype/both` scripts still work and run all areas.
+
+**Syntax check:** `node --experimental-strip-types --check` gives exit 0 for the config, the helpers and all 8 specs. `node --check run.js` is OK. `playwright test --list --reporter=list` with BUILD=build6 lists 8 tests in 8 files and writes no report files.
+
+**Nothing has been run yet.**
+
+**Decisions needed**
+1. Do you approve the 8 scripts and the 3 shared files as written?
+2. Is the reading "no numeric answer = no digits/Infinity/NaN in the Answer field" for FR-DIV-02 correct?
+3. Stage 3 will run `node tests/test-scripts/run.js --build=both --area=functional`, one run on Build 6 and one on Prototype, against the live page. OK to run it?
+
+**To continue:** reply "approve gate 2" (with answers to 1–3), or list changes.
+
+*Main chat: relay this report to the student unchanged and send back their reply word for word.*
+````
+
+### AI actions
+- Relay note from the main chat: reply relayed unchanged; proceed to Stage 2 (scripts) and stop at GATE 2.
+- Tools used: two read-only headless Chromium scripts (in the session scratchpad, not in the project) on the SUT page only: dumped control ids/option values with Prototype and Build 6 selected (identical), and the page's inline script text (read to design the wait; contains build hints, not used as evidence); wrote the files below; syntax check (`node --experimental-strip-types --check`, all exit 0); `playwright test --list --reporter=list` (8 tests, no files written).
+- Files created / changed: `playwright.config.ts`, `tests/test-scripts/run.js`, `tests/test-scripts/_helpers.ts`, `tests/test-scripts/functional/TC-ADD-001.spec.ts`, `TC-SUB-001.spec.ts`, `TC-MUL-001.spec.ts`, `TC-DIV-001.spec.ts`, `TC-INPUT-001.spec.ts`, `TC-CAT-001.spec.ts`, `TC-INT-001.spec.ts`, `TC-CLEAR-001.spec.ts` (all created); this log.
+- Evidence produced: none (no test run).
