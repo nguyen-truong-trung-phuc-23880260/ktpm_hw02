@@ -17,7 +17,7 @@
 | Reporting | | | | |
 
 ## 3. Review & verification
-How AI outputs were checked (against the live page, Prototype as oracle, evidence, technique rules). Totals of Accepted / Edited / Rejected turns from the session logs.
+How AI outputs were checked (against the live page, Prototype as oracle, evidence, technique rules, step gates). Where the student corrected the AI, as seen in the next turn's prompt.
 
 ## 4. AI errors caught
 | Session / turn | What the AI got wrong | How it was detected | Correction |

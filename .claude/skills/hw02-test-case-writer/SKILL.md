@@ -59,7 +59,7 @@ The area, given by the student: `functional`, `gui`, `usability`, `security` or 
 4. Stop. Do not start another area or the next phase.
 
 ## Session logging
-Log the session per CLAUDE.md §4 with the `hw02-session-log` skill. Human review stays `Pending`. Record any skill/rule candidate and the student's decision.
+Log the session per CLAUDE.md §4 with the `hw02-session-log` skill. Record any skill/rule candidate and the student's decision.
 
 ## Don'ts
 - Don't write test cases when Step 0 fails.

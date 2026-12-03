@@ -135,8 +135,9 @@ How the AI logs:
    - Tool output is summarised, not pasted (screenshots/evidence are referenced by file name).
 3. **At the end of a task/session**: fill in the session summary, files changed, related IDs, and
    the skill/rule candidates (§5).
-4. **Human review**: the student fills the *Human review* block of each turn (Accepted / Edited /
-   Rejected + what was checked). The AI leaves it as `Pending`.
+
+There is no per-turn *Human review* block: the student reviews every output at the step gates (§2, §7)
+before moving on, and corrections show up in the next turn's prompt.
 
 If a session happens somewhere the AI cannot write files (e.g. a plain chat with no folder access),
 the student copies the conversation into a log file using the same template and notes
@@ -309,5 +310,5 @@ HW02/
 - [ ] All test cases executed on Build 6 and Prototype, with evidence
 - [ ] Every confirmed Build 6 defect has a reproducible bug report (≤ 10); extra failures listed as "Not filed (cap)"
 - [ ] Traceability Matrix and Test Summary Report reflect actual run results
-- [ ] Every chat session logged; every turn has a human review entry
+- [ ] Every chat session logged
 - [ ] AI Audit Report complete and built from `chat_sessions/`

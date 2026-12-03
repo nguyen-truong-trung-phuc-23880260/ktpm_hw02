@@ -18,7 +18,7 @@ Append a `## Turn n` block every turn, not only at the end:
 - **Prompt (human, verbatim)** inside a four-backtick `text` fence, copied exactly, typos included.
 - **Response (AI, verbatim)** inside a four-backtick `markdown` fence. It must be exactly the reply the human received. If you write the reply after the log, update the log so they match.
 - **AI actions**: tools used, pages visited, files created/changed, evidence produced. Summarise tool output; never paste large output or secrets.
-- **Human review**: leave `Decision: Pending` with empty notes and never fill it in for the student. If the student already told you what they changed in an earlier turn's output, you may record that fact, marked as reported by the student.
+- No *Human review* block (CLAUDE.md §4): the student reviews at the step gates.
 
 ## 3. End of task or session
 1. Fill in `Ended`, `Session summary` (2–4 sentences), `Related IDs` and `Files created / changed`.

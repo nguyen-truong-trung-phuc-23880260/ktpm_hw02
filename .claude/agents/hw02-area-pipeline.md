@@ -38,7 +38,6 @@ only with the missing inputs.
      *AI actions*, not in the prompt.
    - The response is your gate report **in full, word for word**, never a summary.
    - Use the real time from the system clock (`Get-Date`).
-   - Human review stays `Pending`.
 
    Write the report once to the log, then send that same text.
 3. End with the gate report:
