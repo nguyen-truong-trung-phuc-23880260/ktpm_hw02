@@ -4,21 +4,23 @@
 |---|---|
 | Session name | 2026-12-03_functional-pipeline *(same as the file name)* |
 | Started | 2026-12-03 16:13 (UTC+07) |
-| Ended | – |
+| Ended | 2026-12-03 16:58 (UTC+07) |
 | Model(s) | Claude Sonnet 5.5 (`claude-sonnet-5-5`) |
 | Interface | Claude Code · agent hw02-area-pipeline |
 | Human | <student name> |
 | Phase / task | 3–5. Functional area pipeline: test cases → scripts → run on Build 6 and Prototype → draft bugs (gated) |
 | Related IDs | FR-ADD-01, FR-SUB-01, FR-MUL-01, FR-DIV-01, FR-DIV-02, FR-INPUT-01, FR-CAT-01, FR-INT-01, FR-CLEAR-01, TC-ADD-001, TC-SUB-001, TC-MUL-001, TC-DIV-001, TC-INPUT-001, TC-CAT-001, TC-INT-001, TC-CLEAR-001, RUN-01-build6, RUN-02-prototype, BUG-001 |
-| Files created / changed | `chat_sessions/2026-12-03_functional-pipeline.md` (created), `chat_sessions/README.md` (index row), `tests/test-cases/functional/TC-*.md` (8 created), `playwright.config.ts`, `tests/test-scripts/run.js`, `tests/test-scripts/_helpers.ts` (created, shared), `tests/test-scripts/functional/TC-*.spec.ts` (8 created); `tests/test-runs/build6/RUN-01-build6.md`, `tests/test-runs/prototype/RUN-02-prototype.md` (created, Functional sections); `tests/bugs/BUG-001.md` (created, AI draft); evidence of the functional run in `tests/test-runs/build6/evidence/` and `tests/test-runs/prototype/evidence/` |
+| Files created / changed | `chat_sessions/2026-12-03_functional-pipeline.md` (created), `chat_sessions/README.md` (index row), `tests/test-cases/functional/TC-*.md` (8 created), `playwright.config.ts`, `tests/test-scripts/run.js`, `tests/test-scripts/_helpers.ts` (created, shared), `tests/test-scripts/functional/TC-*.spec.ts` (8 created); `tests/test-runs/build6/RUN-01-build6.md`, `tests/test-runs/prototype/RUN-02-prototype.md` (created, Functional sections); `tests/bugs/BUG-001.md` (created, AI draft, then set to Confirmed); evidence of the functional run in `tests/test-runs/build6/evidence/` and `tests/test-runs/prototype/evidence/` |
 
 ## Session summary
-*(filled at the end of the session)*
+The student ran the gated `hw02-area-pipeline` agent for the functional area with Build 6 as the target and Prototype as the oracle. The AI wrote 8 test cases covering all 9 FRs, 8 Playwright scripts and the shared files (config, run.js, helpers), and ran them once per build: Build 6 had 7 Pass and 1 Fail (TC-DIV-001), Prototype had 8 Pass. The student confirmed every gate, confirmed the triage, asked for the RUN files to be written, and reproduced BUG-001 (divide by zero not detected on Build 6), which is now `Confirmed`, High / P2. The student made no content edits; the test-case statuses were left at `Not Run` because no change was asked for.
 
 ## Skill / rule candidates
 | Type | Proposed name / rule text | Why this session qualifies | Human decision |
 |---|---|---|---|
-| – | *(filled at the end of the session)* | – | – |
+| Rule (R-05 candidate) | If the AI reads the SUT page's own script while writing automation, it says so at the gate, uses it only for technical needs (waits, selectors), and never as an expected result or as evidence of a defect. | At stage 2 the page script contained build hints; the main chat had to point this out to the student. | Pending |
+| Rule (R-06 candidate) | When the run results are written to `RUN-*.md`, the AI asks in the same gate whether to update the `Status / Related bugs` of the test-case files (§10: they show the latest status). | After the run the case files still show `Not Run`; the main chat had to raise it. | Pending |
+| Skill update | `hw02-automate-test-area`: add the wait pattern "Calculate button enabled again OR error message shown" and the rule "a fresh page per row when an error can lock the page". | Both were needed for a stable run on this SUT; the other areas will meet the same behaviour. | Pending |
 
 ---
 
@@ -316,3 +318,54 @@ The header Tester field says "automated run by AI, results confirmed by the stud
 - Tools used: read `tests/test-runs/template.md` and `tests/bugs/template.md`; wrote the files below (values taken from the run output and results JSON of turn 4).
 - Files created / changed: `tests/test-runs/build6/RUN-01-build6.md` (created), `tests/test-runs/prototype/RUN-02-prototype.md` (created), `tests/bugs/BUG-001.md` (created, AI draft); this log.
 - Evidence produced: none (no new run).
+
+---
+
+## Turn 6
+**Time:** 2026-12-03 16:56 (UTC+07) · **Model:** Claude Sonnet 5.5
+
+### Prompt (human, verbatim)
+````text
+1. I reproduced and confirmd it. set it as confirmed
+2. yes 
+
+approve gate 4
+````
+
+### Response (AI, verbatim)
+````markdown
+FINAL REPORT – Functional pipeline closed
+
+Your gate 4 answers: you reproduced and confirmed BUG-001, and you agreed with severity High / P2.
+
+**Done in this step**
+- `tests/bugs/BUG-001.md`: Status is now `Confirmed` (reproduced on Build 6, absent on Prototype, 2026-12-03). The prototype-check row is `Confirmed (Build 6 only)`. The AI-draft line now says the draft was reproduced and confirmed by you. Severity/priority is High / P2, agreed.
+- `tests/test-runs/build6/RUN-01-build6.md`: the bug reference for TC-DIV-001 is now `BUG-001 (Confirmed)`.
+- Session log closed: end time, summary, related IDs, files and skill/rule candidates are filled in, and the index row is updated. The log has one turn per report I sent (turns 1–6: gates 0–4 and this report).
+
+**Pipeline result (functional area)**
+- 8 / 8 functional test cases (project total 8 / 24), covering all 9 FRs.
+- Build 6: 7 Pass, 1 Fail (TC-DIV-001). Prototype: 8 Pass.
+- Bugs: 1 / 10 (BUG-001, Confirmed). Not filed (cap): none.
+- Commits on `main`, gates 0–4 plus a close commit `2026-12-03_functional-pipeline: close`. Nothing has been pushed.
+
+**Skill / rule candidates (proposals only, nothing added)**
+1. Rule (R-05 candidate): "If the AI reads the SUT page's own script while writing automation, it says so at the gate, uses it only for technical needs (waits, selectors), and never as an expected result or as evidence of a defect." Why: at stage 2 the page script held build hints, and the main chat had to point this out to you.
+2. Rule (R-06 candidate): "When the run results are written to `RUN-*.md`, the AI asks in the same gate whether to update the `Status / Related bugs` of the test-case files, because §10 says they show the latest status." Why: the case files still show `Not Run` after the run.
+3. Skill update for `hw02-automate-test-area`: add the wait pattern "Calculate button enabled again OR error message shown" and the rule "a fresh page per row when an error can lock the page (divide by zero, invalid input)". Why: both were needed for a stable run on this SUT, and the other areas will hit the same behaviour.
+
+**Left for you**
+- The test-case files in `tests/test-cases/functional/` still show `Not Run / None`, although CLAUDE.md §10 says they show the latest status. I did not change them because you did not ask. Tell me (or another session) if they should become Pass / Fail with BUG-001.
+- Fill in your name: the `Tester` field in both RUN files, `Reported` in BUG-001 and `Human` in the session log.
+- Decide on candidates 1–3 (approve or reject). Approved rules go into CLAUDE.md §6 by you or in a session you start for that. I did not edit CLAUDE.md or the skill.
+- `git push` when you want it.
+- Next areas (GUI, usability, security, performance) and phases 6–7 are out of scope for this run.
+
+*Main chat: relay this report to the student unchanged.*
+````
+
+### AI actions
+- Relay note from the main chat: reply relayed unchanged. Alongside the GATE 4 report, the main chat had pointed out to the student that the test-case files still show `Not Run` (CLAUDE.md §10); the student asked for no change, so they were left as is and listed under "Left for you". Instruction: set BUG-001 to Confirmed, do Stage 5, send the final report.
+- Tools used: edited `tests/bugs/BUG-001.md` (Status Confirmed, severity agreed, draft line updated) and `tests/test-runs/build6/RUN-01-build6.md` (bug reference); closed this log; updated the index row.
+- Files created / changed: `tests/bugs/BUG-001.md`, `tests/test-runs/build6/RUN-01-build6.md`, this log, `chat_sessions/README.md`.
+- Evidence produced: none.

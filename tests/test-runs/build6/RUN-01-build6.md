@@ -19,7 +19,7 @@ Run: `node tests/test-scripts/run.js --build=both --area=functional`, 2026-12-03
 | TC-ADD-001 | 2+3 → 5; 1.5+2.25 → 3.75; -5+3 → -2; no error | Pass | Pass | `TC-ADD-001_build6_pass.png` | – |
 | TC-SUB-001 | 2−3 → -1; 1.5−0.2 → 1.3; no error | Pass | Pass | `TC-SUB-001_build6_pass.png` | – |
 | TC-MUL-001 | 4×2.5 → 10; -3×4 → -12; no error | Pass | Pass | `TC-MUL-001_build6_pass.png` | – |
-| TC-DIV-001 | 10÷4 → 2.5 (ok). 10÷0 → Answer `Infinity`, 0÷0 → `NaN`, -10÷0 → `-Infinity`; no error message in any zero row | Fail | Pass | `TC-DIV-001_build6_fail.png` (shows the -10÷0 row) | BUG-001 (AI draft) |
+| TC-DIV-001 | 10÷4 → 2.5 (ok). 10÷0 → Answer `Infinity`, 0÷0 → `NaN`, -10÷0 → `-Infinity`; no error message in any zero row | Fail | Pass | `TC-DIV-001_build6_fail.png` (shows the -10÷0 row) | BUG-001 (Confirmed) |
 | TC-INPUT-001 | All 4 rows show the expected "Number 1/2 is not a number" message; Answer stays empty | Pass | Pass | `TC-INPUT-001_build6_pass.png` | – |
 | TC-CAT-001 | abcd; 12; -12; abcx; no "is not a number" message | Pass | Pass | `TC-CAT-001_build6_pass.png` | – |
 | TC-INT-001 | R1 2.5; R2 2; R3 9; R4 -2; R5 -6; no error | Pass | Pass | `TC-INT-001_build6_pass.png` | – |
