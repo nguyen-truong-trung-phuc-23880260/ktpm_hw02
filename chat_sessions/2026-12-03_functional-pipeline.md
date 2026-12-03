@@ -9,8 +9,8 @@
 | Interface | Claude Code · agent hw02-area-pipeline |
 | Human | <student name> |
 | Phase / task | 3–5. Functional area pipeline: test cases → scripts → run on Build 6 and Prototype → draft bugs (gated) |
-| Related IDs | FR-ADD-01, FR-SUB-01, FR-MUL-01, FR-DIV-01, FR-DIV-02, FR-INPUT-01, FR-CAT-01, FR-INT-01, FR-CLEAR-01, TC-ADD-001, TC-SUB-001, TC-MUL-001, TC-DIV-001, TC-INPUT-001, TC-CAT-001, TC-INT-001, TC-CLEAR-001 |
-| Files created / changed | `chat_sessions/2026-12-03_functional-pipeline.md` (created), `chat_sessions/README.md` (index row), `tests/test-cases/functional/TC-*.md` (8 created), `playwright.config.ts`, `tests/test-scripts/run.js`, `tests/test-scripts/_helpers.ts` (created, shared), `tests/test-scripts/functional/TC-*.spec.ts` (8 created); evidence of the functional run in `tests/test-runs/build6/evidence/` and `tests/test-runs/prototype/evidence/` |
+| Related IDs | FR-ADD-01, FR-SUB-01, FR-MUL-01, FR-DIV-01, FR-DIV-02, FR-INPUT-01, FR-CAT-01, FR-INT-01, FR-CLEAR-01, TC-ADD-001, TC-SUB-001, TC-MUL-001, TC-DIV-001, TC-INPUT-001, TC-CAT-001, TC-INT-001, TC-CLEAR-001, RUN-01-build6, RUN-02-prototype, BUG-001 |
+| Files created / changed | `chat_sessions/2026-12-03_functional-pipeline.md` (created), `chat_sessions/README.md` (index row), `tests/test-cases/functional/TC-*.md` (8 created), `playwright.config.ts`, `tests/test-scripts/run.js`, `tests/test-scripts/_helpers.ts` (created, shared), `tests/test-scripts/functional/TC-*.spec.ts` (8 created); `tests/test-runs/build6/RUN-01-build6.md`, `tests/test-runs/prototype/RUN-02-prototype.md` (created, Functional sections); `tests/bugs/BUG-001.md` (created, AI draft); evidence of the functional run in `tests/test-runs/build6/evidence/` and `tests/test-runs/prototype/evidence/` |
 
 ## Session summary
 *(filled at the end of the session)*
@@ -264,3 +264,55 @@ I wrote no `RUN-*.md` and changed no test-case status, because you did not ask f
 - Tools used: `node tests/test-scripts/run.js --build=both --area=functional` (one run per build, live SUT page only); read both results JSON files (stats: build6 7 expected / 1 unexpected; prototype 8 expected); viewed `TC-DIV-001_build6_fail.png`.
 - Files created / changed: evidence only (see below); this log.
 - Evidence produced: `tests/test-runs/build6/evidence/` 8 screenshots, `results-build6-functional.json`, `playwright-report-build6-functional/`; `tests/test-runs/prototype/evidence/` 8 screenshots, `results-prototype-functional.json`, `playwright-report-prototype-functional/`.
+
+---
+
+## Turn 5
+**Time:** 2026-12-03 16:53 (UTC+07) · **Model:** Claude Sonnet 5.5
+
+### Prompt (human, verbatim)
+````text
+1. i confirm
+2. i confirm
+3. yes, write it
+
+approve gate 3
+````
+
+### Response (AI, verbatim)
+````markdown
+GATE 4 – Bugs
+
+Your gate 3 answers: TC-DIV-001 on Build 6 is a defect with one root cause, the 7 passing cases are no issue, and I write the run results.
+
+**Run files written (`## Functional` sections, created from `tests/test-runs/template.md`):**
+- `tests/test-runs/build6/RUN-01-build6.md`: 8 / 8 executed, 7 Pass, 1 Fail (TC-DIV-001 → BUG-001), actual values per row, evidence names, totals, notes.
+- `tests/test-runs/prototype/RUN-02-prototype.md`: 8 / 8 executed, 8 Pass.
+The header Tester field says "automated run by AI, results confirmed by the student at gate 3" and leaves your name to fill in. The test-case files still show `Not Run`; I changed no status there, because you did not ask for it.
+
+**Bugs drafted (1 / 10 project cap used):**
+
+| ID | Title | Severity / Priority | TC / FR | Also on Prototype? |
+|---|---|---|---|---|
+| BUG-001 | Divide by zero is not detected on Build 6 – Answer shows Infinity / NaN instead of "Divide by zero error!" | High / P2 (proposed) | TC-DIV-001 / FR-DIV-02 | No: Prototype shows the error for all 3 rows (RUN-02-prototype) |
+
+`tests/bugs/BUG-001.md` covers the three rows (10÷0 → `Infinity`, 0÷0 → `NaN`, -10÷0 → `-Infinity`, no error message) as one root cause. It is marked *AI draft, not yet reproduced by the student*, with Status `New`.
+
+**Not filed (cap):** none.
+
+**Assumed / unverified:** the severity/priority is my proposal. The bug was observed only in the automated headless run and has not been reproduced by hand yet. The screenshot shows only the last row (-10 ÷ 0); the other two rows are in the JSON/HTML report.
+
+**Decisions needed**
+1. Please reproduce BUG-001 by hand on Build 6 (and check Prototype). After that, should I set Status to `Confirmed` and remove the AI-draft line, or keep it as a draft?
+2. Do you agree with severity High / priority P2?
+
+**To continue:** reply "approve gate 4" (say whether you reproduced BUG-001 or want it kept as a draft), or list changes.
+
+*Main chat: relay this report to the student unchanged and send back their reply word for word.*
+````
+
+### AI actions
+- Relay note from the main chat: reply relayed unchanged. Alongside the GATE 3 report, the main chat had told the student that the stage-2 page-script build hints were used only for the wait design, and suggested checking `TC-DIV-001_build6_fail.png` by hand. Instruction: write the `## Functional` sections of both RUN files, then do Stage 4 and stop at GATE 4.
+- Tools used: read `tests/test-runs/template.md` and `tests/bugs/template.md`; wrote the files below (values taken from the run output and results JSON of turn 4).
+- Files created / changed: `tests/test-runs/build6/RUN-01-build6.md` (created), `tests/test-runs/prototype/RUN-02-prototype.md` (created), `tests/bugs/BUG-001.md` (created, AI draft); this log.
+- Evidence produced: none (no new run).
