@@ -197,6 +197,8 @@ I removed the per-turn **Human review** block from the whole repo and committed 
 | `chat_sessions/2026-12-03_project-foundation.md` | Removed the blocks from turns 1–2 and logged this turn |
 
 **Kept:** rule 2 in CLAUDE.md §2 ("Human Review: the student reviews every AI output"). That's what you do at each gate, and the AI audit report needs it. My earlier replies quoted in the log still mention Human review, because the log copies them word for word.
+
+**Bug template:** you copied `tests/bugs/template.md` while I was working, and it went into this commit unchanged. It has no Human review section, but it still says buggy/fixed (Found in, Found in run, and a "Re-test on fixed build" section). Do you want me to adapt it to Build 6 / Prototype?
 ````
 
 ### AI actions
