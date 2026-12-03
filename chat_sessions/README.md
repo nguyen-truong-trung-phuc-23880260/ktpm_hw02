@@ -8,3 +8,4 @@ One row per chat session. Rules for logging are in `CLAUDE.md` §4; the log form
 |---|---|---|---|---|---|
 | [2026-12-03_project-foundation](2026-12-03_project-foundation.md) | 2026-12-03 ~14:45 | Claude Sonnet 5.5 | Setup – port .claude/ and CLAUDE.md from HW03 to HW02, folder structure, templates | CLAUDE.md (with scope caps §2a), 3 skills + 1 agent ported, worktree skill dropped, templates adapted, fresh repo; bug template adapted (turn 4) | None |
 | [2026-12-03_requirements-analysis](2026-12-03_requirements-analysis.md) | 2026-12-03 15:27 | Claude Sonnet 5.5 | 1. Test analysis – explore Prototype, feature inventory, requirements | In progress | – |
+| [2026-12-03_functional-pipeline](2026-12-03_functional-pipeline.md) | 2026-12-03 16:13 | Claude Sonnet 5.5 | 3–5. Functional area pipeline (agent hw02-area-pipeline, gated) | In progress | – |
