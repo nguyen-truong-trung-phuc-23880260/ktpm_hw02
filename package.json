@@ -1,0 +1,16 @@
+{
+  "name": "hw02",
+  "version": "1.0.0",
+  "description": "HW02 software testing project: Basic Calculator (Build 6 vs Prototype)",
+  "private": true,
+  "license": "ISC",
+  "type": "commonjs",
+  "scripts": {
+    "test:build6": "node tests/test-scripts/run.js --build=build6",
+    "test:prototype": "node tests/test-scripts/run.js --build=prototype",
+    "test:both": "node tests/test-scripts/run.js --build=both"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.50.0"
+  }
+}
