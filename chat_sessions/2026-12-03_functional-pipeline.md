@@ -9,8 +9,8 @@
 | Interface | Claude Code · agent hw02-area-pipeline |
 | Human | <student name> |
 | Phase / task | 3–5. Functional area pipeline: test cases → scripts → run on Build 6 and Prototype → draft bugs (gated) |
-| Related IDs | FR-ADD-01, FR-SUB-01, FR-MUL-01, FR-DIV-01, FR-DIV-02, FR-INPUT-01, FR-CAT-01, FR-INT-01, FR-CLEAR-01 |
-| Files created / changed | `chat_sessions/2026-12-03_functional-pipeline.md` (created), `chat_sessions/README.md` (index row) |
+| Related IDs | FR-ADD-01, FR-SUB-01, FR-MUL-01, FR-DIV-01, FR-DIV-02, FR-INPUT-01, FR-CAT-01, FR-INT-01, FR-CLEAR-01, TC-ADD-001, TC-SUB-001, TC-MUL-001, TC-DIV-001, TC-INPUT-001, TC-CAT-001, TC-INT-001, TC-CLEAR-001 |
+| Files created / changed | `chat_sessions/2026-12-03_functional-pipeline.md` (created), `chat_sessions/README.md` (index row), `tests/test-cases/functional/TC-*.md` (8 created) |
 
 ## Session summary
 *(filled at the end of the session)*
@@ -74,3 +74,61 @@ Environment: Node v22.14.0, `@playwright/test` installed, Chromium 1255 browsers
 - Tools used: Skill `hw02-session-log` (R-03, first action); read `CLAUDE.md`, `chat_sessions/template.md`, `chat_sessions/README.md`, `hw02-test-case-writer` and `hw02-automate-test-area` skills, `requirements/functional.md`, `package.json`, `.gitignore`; `git status --porcelain`; checked Node version, Playwright package and browser cache.
 - Files created / changed: `chat_sessions/2026-12-03_functional-pipeline.md` (created), `chat_sessions/README.md` (index row added).
 - Evidence produced: none.
+
+---
+
+## Turn 2
+**Time:** 2026-12-03 16:23 (UTC+07) · **Model:** Claude Sonnet 5.5
+
+### Prompt (human, verbatim)
+````text
+1. I confirmed the on live page. Go ahead without the test-plan
+2. yes
+3. Go with your suggestiohn
+
+approve gate 0
+````
+
+### Response (AI, verbatim)
+````markdown
+GATE 1 – Test cases
+
+Step 0 gates passed (0 `Assumed expectation` rows, 9 / 9 FR). Your gate 0 answers: requirements confirmed on the live page, no test plan needed, shared files allowed at stage 2, mapping as I suggested.
+
+**Done:** 8 functional test cases in `tests/test-cases/functional/` – 8 / 8 functional cap, 8 / 24 project total. All 9 FRs covered (checked with a script: 0 missing, 0 unknown FR IDs), all 7 template sections present, every case `Not Run / None` and marked as an AI draft.
+
+| Case | Requirements | Technique (why) | Rows |
+|---|---|---|---|
+| TC-ADD-001 | FR-ADD-01 | EP: integers, decimals, negative + positive | 3 |
+| TC-SUB-001 | FR-SUB-01 | EP: negative result, decimals (catches swapped operands) | 2 |
+| TC-MUL-001 | FR-MUL-01 | EP: integer × decimal, negative × positive | 2 |
+| TC-DIV-001 | FR-DIV-01, FR-DIV-02 | EP + BVA on the divisor (0 with positive, zero, negative dividend) | 4 |
+| TC-INPUT-001 | FR-INPUT-01 | EP on invalid classes per field, over all 4 arithmetic ops + error guessing (`1,5`) | 4 |
+| TC-CAT-001 | FR-CAT-01 | EP: letters, digits (joined, not added), negative, mixed | 4 |
+| TC-INT-001 | FR-INT-01 | Decision table: checkbox on/off × sign of result × operation (cut toward zero vs floor/round) | 5 |
+| TC-CLEAR-001 | FR-CLEAR-01 | State transition: Clear after an answer (Integers only checked) and after an input error | 2 scenarios |
+
+**Assumptions / notes in the cases**
+- TC-MUL-001 row 2 (-3 × 4 = -12) is not in the requirement's examples: arithmetic convention, not observed on Prototype (`> Note:` in the file).
+- TC-INPUT-001 rows 2–4 use Multiply/Subtract/Divide and Second-number errors; the analysis observed the messages for the arithmetic ops in general, but these exact rows were not each observed (`> Note:`).
+- All other expected values come from the requirement examples (observed on Prototype, confirmed by you).
+- Design choices because of Prototype quirks (feature inventory ⚠): divide-by-zero rows and invalid-input rows each start on a freshly loaded page (page lock, stale answer); TC-CLEAR-001 is not tested after divide by zero. The page lock itself is left to usability (NFR-USA-03).
+- I kept one case per operation (ADD/SUB/MUL separate) for clear traceability and bug isolation, which uses the full functional cap. Alternative: merge ADD/SUB/MUL into one EP case (6 rows) and free 2 slots.
+
+Nothing has been executed; these are drafts for your review.
+
+**Decisions needed**
+1. Do you accept the 8 cases as written (review each file), or which do you want changed?
+2. Keep ADD/SUB/MUL as three cases (functional cap full), or merge them into one to free 2 slots?
+3. Accept the convention-based rows (TC-MUL-001 row 2, TC-INPUT-001 rows 2–4), or drop them?
+
+**To continue:** reply "approve gate 1" (with answers to 1–3), or list changes.
+
+*Main chat: relay this report to the student unchanged and send back their reply word for word.*
+````
+
+### AI actions
+- Relay note from the main chat: reply relayed unchanged; proceed to Stage 1 and stop at GATE 1.
+- Tools used: read `tests/test-cases/template.md`, `requirements/feature-inventory.md`; wrote 8 test case files (bash heredocs); coverage/section check script (0 missing FR IDs; the only "unknown" match was the `NFR-USA-03` cross-reference in TC-DIV-001).
+- Files created / changed: `tests/test-cases/functional/TC-ADD-001.md`, `TC-SUB-001.md`, `TC-MUL-001.md`, `TC-DIV-001.md`, `TC-INPUT-001.md`, `TC-CAT-001.md`, `TC-INT-001.md`, `TC-CLEAR-001.md` (created); this log.
+- Evidence produced: none (nothing executed).
