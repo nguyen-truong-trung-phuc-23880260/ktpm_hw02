@@ -61,7 +61,7 @@ The last project produced too many files to review. These caps apply to the **wh
 
 | Item | Cap |
 |---|---|
-| Functional requirements (`FR-*`) | ≤ 8 |
+| Functional requirements (`FR-*`) | ≤ 9 (raised from 8 by the student, session 2026-12-03_requirements-analysis) |
 | Non-functional requirements per area (GUI, Usability, Security, Performance) | ≤ 4 each |
 | Functional test cases | ≤ 8 |
 | Test cases per non-functional area | ≤ 4 each |

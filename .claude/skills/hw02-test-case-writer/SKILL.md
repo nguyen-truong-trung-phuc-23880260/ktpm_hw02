@@ -14,7 +14,7 @@ The area, given by the student: `functional`, `gui`, `usability`, `security` or 
 
 ## Step 0: gates (before writing anything)
 1. **No unresolved assumptions.** Look at the **Source** column of each requirement row. A row is unresolved if its Source starts with `Assumed expectation` (any capitalisation). Ignore the legend line that only explains the label, and any text in notes.
-2. **Within caps.** Count the requirement IDs. Functional ≤ 8 `FR-*`; each non-functional area ≤ 4 `NFR-*` (CLAUDE.md §2a).
+2. **Within caps.** Count the requirement IDs. Functional ≤ 9 `FR-*`; each non-functional area ≤ 4 `NFR-*` (CLAUDE.md §2a).
 3. If either check fails: **stop. Write no test case and create no folder or file.** List the unresolved rows (ID + text) and/or the count against the cap. Tell the student what to do:
    - For assumptions: change the Source to `Student Confirmed – <how checked>` or `Student-defined – <reason>`, or drop the row.
    - For an over-cap file: drop or merge requirements, moving dropped ones to *Considered, out of scope*.

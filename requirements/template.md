@@ -2,7 +2,7 @@
 
 > One file per area: `functional.md`, `gui.md`, `usability.md`, `security.md`, `performance.md`.
 > There is no formal spec: every item states where it comes from.
-> **Caps (CLAUDE.md §2a):** functional ≤ 8 requirements; each other area ≤ 4. Keep the most relevant ones.
+> **Caps (CLAUDE.md §2a):** functional ≤ 9 requirements; each other area ≤ 4. Keep the most relevant ones.
 
 | Field | Value |
 |---|---|
