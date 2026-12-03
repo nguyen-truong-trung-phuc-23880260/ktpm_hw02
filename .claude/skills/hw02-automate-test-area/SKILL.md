@@ -22,7 +22,9 @@ SUT: one page, `https://testsheepnz.github.io/BasicCalculator.html`. The build i
    - The build comes from the `BUILD` env var (`build6` | `prototype`). The helper selects it in the Build selector after the page loads. `tests/test-scripts/run.js --build=<build6|prototype|both> --area=<area>` sets it. No other URLs (§9).
    - A test-case data table becomes a loop or `test.describe` over its rows, not separate spec files.
    - Assert the **expected result of the test case** with `expect.soft`, so every check is reported. Add an `annotation` with the requirement IDs.
-   - Wait for the answer properly: the page shows a "Calculating ..." image first. Never use fixed sleeps as assertions.
+   - Wait for the answer properly: the page shows a "Calculating ..." image first and locks Calculate/Clear for a random 0–1000 ms. After clicking Calculate, wait until **the Calculate button is enabled again OR the error message field is non-empty** (some errors leave the page locked), with a ~5 s timeout. The shared helper `clickCalculate` in `_helpers.ts` does this. Never use fixed sleeps as assertions.
+   - **Fresh page per row when an error can lock the page** or leave a stale answer (divide by zero, invalid input): reload the page and re-select the build before each such row, so one row cannot affect the next.
+   - If you read the page's own script (e.g. to design the wait), say so at the gate and use it only for technical needs, never for expected results or as defect evidence (R-05).
    - Security: harmless payloads only, typed into the page inputs. Performance: single-browser timings only, **no load or concurrency** (§9).
    - Evidence: one screenshot per test as `tests/test-runs/<build>/evidence/<TC-ID>_<build>_<result>.png`.
    - Result files per area (R-04): `tests/test-runs/<build>/evidence/results-<build>-<area>.json` and `playwright-report-<build>-<area>/`.
@@ -58,7 +60,7 @@ SUT: one page, `https://testsheepnz.github.io/BasicCalculator.html`. The build i
    - expected result (source, or `assumed expectation` + basis) and actual result (observed values only);
    - evidence file names and status `New`.
 5. Mark each draft: *AI draft, not yet reproduced by the student*. Never claim a bug that was not executed or observed.
-6. Do **not** write `RUN-*.md`, change test-case statuses or touch the traceability matrix unless the student asks.
+6. Do **not** write `RUN-*.md`, change test-case statuses or touch the traceability matrix unless the student asks. If the student asks for the `RUN-*.md` files, ask in the same gate whether to update the test-case files' `Status / Related bugs` too (R-06).
 
 ## 4. Finish
 Reply with:

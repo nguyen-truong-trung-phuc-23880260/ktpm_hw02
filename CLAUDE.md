@@ -167,7 +167,7 @@ Guidelines:
 |---|---|---|---|---|
 | hw02-session-log | Create/append the chat session log in `chat_sessions/` per §4 | `.claude/skills/hw02-session-log/SKILL.md` | Ported from HW03 (2026-12-03) | Saved in project |
 | hw02-test-case-writer | For ONE area: check its requirements file (no `Assumed expectation` rows, within caps), then write capped test cases into `tests/test-cases/<area>/` | `.claude/skills/hw02-test-case-writer/SKILL.md` | Ported from HW03 (2026-12-03) | Saved in project |
-| hw02-automate-test-area | For ONE area: write Playwright scripts, run them on Build 6 and Prototype, triage, draft bug reports | `.claude/skills/hw02-automate-test-area/SKILL.md` | Ported from HW03 (2026-12-03) | Saved in project |
+| hw02-automate-test-area | For ONE area: write Playwright scripts, run them on Build 6 and Prototype, triage, draft bug reports | `.claude/skills/hw02-automate-test-area/SKILL.md` | Ported from HW03 (2026-12-03); wait pattern + fresh-page rule added (2026-12-03_functional-pipeline) | Saved in project |
 
 ### Agent registry
 Project agents (`.claude/agents/<name>.md`) chain several skills but stay **gated**: they stop after
@@ -191,6 +191,8 @@ R-01 to R-04 were carried over from the HW03 project and adapted to this SUT.
 | R-02 | Before filing a bug from an automated failure, check that the script's selectors match the markup of the build that was selected; list script problems separately from defects. | HW03 2026-12-02_run-functional-buggy | 2026-12-03 |
 | R-03 | In Claude Code, invoke the `hw02-session-log` skill with the Skill tool as the first action of every session (reading the file is not enough). Create the session log before any other work, including read-only analysis turns. | HW03 2026-12-02_area-pipeline-agent | 2026-12-03 |
 | R-04 | A run or test listing of one area must not overwrite another area's evidence: each area writes `results-<build>-<area>.json` and `playwright-report-<build>-<area>/`, and tests are listed with `--reporter=list` only. | HW03 2026-12-02_usability-pipeline-buggy | 2026-12-03 |
+| R-05 | If the AI reads the SUT page's own script while writing automation, it says so at the gate, uses it only for technical needs (waits, selectors), and never as an expected result or as evidence of a defect. | 2026-12-03_functional-pipeline | 2026-12-03 |
+| R-06 | When run results are written to `RUN-*.md`, the AI asks in the same gate whether to update the `Status / Related bugs` of the test-case files (§10: they show the latest status). | 2026-12-03_functional-pipeline | 2026-12-03 |
 
 ---
 

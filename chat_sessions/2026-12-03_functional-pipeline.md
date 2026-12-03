@@ -4,13 +4,13 @@
 |---|---|
 | Session name | 2026-12-03_functional-pipeline *(same as the file name)* |
 | Started | 2026-12-03 16:13 (UTC+07) |
-| Ended | 2026-12-03 16:58 (UTC+07) |
+| Ended | 2026-12-03 17:07 (UTC+07) |
 | Model(s) | Claude Sonnet 5.5 (`claude-sonnet-5-5`) |
-| Interface | Claude Code · agent hw02-area-pipeline |
+| Interface | Claude Code · agent hw02-area-pipeline (turns 1–6), main chat (turn 7) |
 | Human | <student name> |
 | Phase / task | 3–5. Functional area pipeline: test cases → scripts → run on Build 6 and Prototype → draft bugs (gated) |
 | Related IDs | FR-ADD-01, FR-SUB-01, FR-MUL-01, FR-DIV-01, FR-DIV-02, FR-INPUT-01, FR-CAT-01, FR-INT-01, FR-CLEAR-01, TC-ADD-001, TC-SUB-001, TC-MUL-001, TC-DIV-001, TC-INPUT-001, TC-CAT-001, TC-INT-001, TC-CLEAR-001, RUN-01-build6, RUN-02-prototype, BUG-001 |
-| Files created / changed | `chat_sessions/2026-12-03_functional-pipeline.md` (created), `chat_sessions/README.md` (index row), `tests/test-cases/functional/TC-*.md` (8 created), `playwright.config.ts`, `tests/test-scripts/run.js`, `tests/test-scripts/_helpers.ts` (created, shared), `tests/test-scripts/functional/TC-*.spec.ts` (8 created); `tests/test-runs/build6/RUN-01-build6.md`, `tests/test-runs/prototype/RUN-02-prototype.md` (created, Functional sections); `tests/bugs/BUG-001.md` (created, AI draft, then set to Confirmed); evidence of the functional run in `tests/test-runs/build6/evidence/` and `tests/test-runs/prototype/evidence/` |
+| Files created / changed | `chat_sessions/2026-12-03_functional-pipeline.md` (created), `chat_sessions/README.md` (index row), `tests/test-cases/functional/TC-*.md` (8 created), `playwright.config.ts`, `tests/test-scripts/run.js`, `tests/test-scripts/_helpers.ts` (created, shared), `tests/test-scripts/functional/TC-*.spec.ts` (8 created); `tests/test-runs/build6/RUN-01-build6.md`, `tests/test-runs/prototype/RUN-02-prototype.md` (created, Functional sections); `tests/bugs/BUG-001.md` (created, AI draft, then set to Confirmed); `CLAUDE.md` (§6 R-05, R-06; skill registry), `.claude/skills/hw02-automate-test-area/SKILL.md` (turn 7); evidence of the functional run in `tests/test-runs/build6/evidence/` and `tests/test-runs/prototype/evidence/` |
 
 ## Session summary
 The student ran the gated `hw02-area-pipeline` agent for the functional area with Build 6 as the target and Prototype as the oracle. The AI wrote 8 test cases covering all 9 FRs, 8 Playwright scripts and the shared files (config, run.js, helpers), and ran them once per build: Build 6 had 7 Pass and 1 Fail (TC-DIV-001), Prototype had 8 Pass. The student confirmed every gate, confirmed the triage, asked for the RUN files to be written, and reproduced BUG-001 (divide by zero not detected on Build 6), which is now `Confirmed`, High / P2. The student made no content edits; the test-case statuses were left at `Not Run` because no change was asked for.
@@ -18,9 +18,9 @@ The student ran the gated `hw02-area-pipeline` agent for the functional area wit
 ## Skill / rule candidates
 | Type | Proposed name / rule text | Why this session qualifies | Human decision |
 |---|---|---|---|
-| Rule (R-05 candidate) | If the AI reads the SUT page's own script while writing automation, it says so at the gate, uses it only for technical needs (waits, selectors), and never as an expected result or as evidence of a defect. | At stage 2 the page script contained build hints; the main chat had to point this out to the student. | Pending |
-| Rule (R-06 candidate) | When the run results are written to `RUN-*.md`, the AI asks in the same gate whether to update the `Status / Related bugs` of the test-case files (§10: they show the latest status). | After the run the case files still show `Not Run`; the main chat had to raise it. | Pending |
-| Skill update | `hw02-automate-test-area`: add the wait pattern "Calculate button enabled again OR error message shown" and the rule "a fresh page per row when an error can lock the page". | Both were needed for a stable run on this SUT; the other areas will meet the same behaviour. | Pending |
+| Rule (R-05 candidate) | If the AI reads the SUT page's own script while writing automation, it says so at the gate, uses it only for technical needs (waits, selectors), and never as an expected result or as evidence of a defect. | At stage 2 the page script contained build hints; the main chat had to point this out to the student. | Approved (turn 7) → CLAUDE.md §6 R-05 |
+| Rule (R-06 candidate) | When the run results are written to `RUN-*.md`, the AI asks in the same gate whether to update the `Status / Related bugs` of the test-case files (§10: they show the latest status). | After the run the case files still show `Not Run`; the main chat had to raise it. | Approved (turn 7) → CLAUDE.md §6 R-06 |
+| Skill update | `hw02-automate-test-area`: add the wait pattern "Calculate button enabled again OR error message shown" and the rule "a fresh page per row when an error can lock the page". | Both were needed for a stable run on this SUT; the other areas will meet the same behaviour. | Approved (turn 7) → skill updated |
 
 ---
 
@@ -369,3 +369,36 @@ Your gate 4 answers: you reproduced and confirmed BUG-001, and you agreed with s
 - Tools used: edited `tests/bugs/BUG-001.md` (Status Confirmed, severity agreed, draft line updated) and `tests/test-runs/build6/RUN-01-build6.md` (bug reference); closed this log; updated the index row.
 - Files created / changed: `tests/bugs/BUG-001.md`, `tests/test-runs/build6/RUN-01-build6.md`, this log, `chat_sessions/README.md`.
 - Evidence produced: none.
+
+---
+
+## Turn 7
+**Time:** 2026-12-03 17:07 (UTC+07) · **Model:** Claude Sonnet 5.5
+
+### Prompt (human, verbatim)
+````text
+I approve rule 5 and 6
+i approve update for automate-test-area skill
+````
+
+### Response (AI, verbatim)
+````markdown
+I added both rules and updated the skill.
+
+- **CLAUDE.md §6:** added **R-05** (the page's own script may be used only for waits and selectors, never as an expected result or as defect evidence, and the AI says at the gate when it read it) and **R-06** (when the AI writes `RUN-*.md`, it asks in the same gate whether to update the test cases' `Status / Related bugs`).
+- **`hw02-automate-test-area` skill:**
+  - Wait after Calculate until the Calculate button is enabled again or an error message appears, with a ~5 s timeout and no fixed sleeps.
+  - Open a fresh page for each row where an error can lock the page or leave a stale answer (divide by zero, invalid input).
+  - Added pointers to R-05 and R-06.
+  - Updated the skill registry row.
+- **Session log:** recorded all three decisions as Approved, added this turn, and updated the index row.
+
+Committed on `main`, not pushed.
+
+Still open from the pipeline: the functional test case files show `Not Run`, and your name is missing from the RUN files, BUG-001 and the session log.
+````
+
+### AI actions
+- Main chat (not the agent) handled this turn.
+- Files changed: `CLAUDE.md` (§6 R-05, R-06; skill registry row), `.claude/skills/hw02-automate-test-area/SKILL.md` (wait pattern, fresh-page rule, R-05/R-06 pointers), this log (candidate decisions, header, turn 7), `chat_sessions/README.md` (row).
+- Commit on `main`, not pushed.
