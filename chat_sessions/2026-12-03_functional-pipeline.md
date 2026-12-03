@@ -4,16 +4,16 @@
 |---|---|
 | Session name | 2026-12-03_functional-pipeline *(same as the file name)* |
 | Started | 2026-12-03 16:13 (UTC+07) |
-| Ended | 2026-12-03 17:07 (UTC+07) |
+| Ended | 2026-12-03 17:10 (UTC+07) |
 | Model(s) | Claude Sonnet 5.5 (`claude-sonnet-5-5`) |
-| Interface | Claude Code · agent hw02-area-pipeline (turns 1–6), main chat (turn 7) |
-| Human | <student name> |
+| Interface | Claude Code · agent hw02-area-pipeline (turns 1–6), main chat (turns 7–8) |
+| Human | Phuc |
 | Phase / task | 3–5. Functional area pipeline: test cases → scripts → run on Build 6 and Prototype → draft bugs (gated) |
 | Related IDs | FR-ADD-01, FR-SUB-01, FR-MUL-01, FR-DIV-01, FR-DIV-02, FR-INPUT-01, FR-CAT-01, FR-INT-01, FR-CLEAR-01, TC-ADD-001, TC-SUB-001, TC-MUL-001, TC-DIV-001, TC-INPUT-001, TC-CAT-001, TC-INT-001, TC-CLEAR-001, RUN-01-build6, RUN-02-prototype, BUG-001 |
-| Files created / changed | `chat_sessions/2026-12-03_functional-pipeline.md` (created), `chat_sessions/README.md` (index row), `tests/test-cases/functional/TC-*.md` (8 created), `playwright.config.ts`, `tests/test-scripts/run.js`, `tests/test-scripts/_helpers.ts` (created, shared), `tests/test-scripts/functional/TC-*.spec.ts` (8 created); `tests/test-runs/build6/RUN-01-build6.md`, `tests/test-runs/prototype/RUN-02-prototype.md` (created, Functional sections); `tests/bugs/BUG-001.md` (created, AI draft, then set to Confirmed); `CLAUDE.md` (§6 R-05, R-06; skill registry), `.claude/skills/hw02-automate-test-area/SKILL.md` (turn 7); evidence of the functional run in `tests/test-runs/build6/evidence/` and `tests/test-runs/prototype/evidence/` |
+| Files created / changed | `chat_sessions/2026-12-03_functional-pipeline.md` (created), `chat_sessions/README.md` (index row), `tests/test-cases/functional/TC-*.md` (8 created; statuses updated in turn 8), `playwright.config.ts`, `tests/test-scripts/run.js`, `tests/test-scripts/_helpers.ts` (created, shared), `tests/test-scripts/functional/TC-*.spec.ts` (8 created); `tests/test-runs/build6/RUN-01-build6.md`, `tests/test-runs/prototype/RUN-02-prototype.md` (created, Functional sections); `tests/bugs/BUG-001.md` (created, AI draft, then set to Confirmed); `CLAUDE.md` (§6 R-05, R-06; skill registry), `.claude/skills/hw02-automate-test-area/SKILL.md` (turn 7); evidence of the functional run in `tests/test-runs/build6/evidence/` and `tests/test-runs/prototype/evidence/` |
 
 ## Session summary
-The student ran the gated `hw02-area-pipeline` agent for the functional area with Build 6 as the target and Prototype as the oracle. The AI wrote 8 test cases covering all 9 FRs, 8 Playwright scripts and the shared files (config, run.js, helpers), and ran them once per build: Build 6 had 7 Pass and 1 Fail (TC-DIV-001), Prototype had 8 Pass. The student confirmed every gate, confirmed the triage, asked for the RUN files to be written, and reproduced BUG-001 (divide by zero not detected on Build 6), which is now `Confirmed`, High / P2. The student made no content edits; the test-case statuses were left at `Not Run` because no change was asked for.
+The student ran the gated `hw02-area-pipeline` agent for the functional area with Build 6 as the target and Prototype as the oracle. The AI wrote 8 test cases covering all 9 FRs, 8 Playwright scripts and the shared files (config, run.js, helpers), and ran them once per build: Build 6 had 7 Pass and 1 Fail (TC-DIV-001), Prototype had 8 Pass. The student confirmed every gate, confirmed the triage, asked for the RUN files to be written, and reproduced BUG-001 (divide by zero not detected on Build 6), which is now `Confirmed`, High / P2. The student made no content edits. Afterwards the student approved R-05, R-06 and an update to `hw02-automate-test-area` (turn 7), and had the test-case statuses and their own name filled in (turn 8).
 
 ## Skill / rule candidates
 | Type | Proposed name / rule text | Why this session qualifies | Human decision |
@@ -401,4 +401,43 @@ Still open from the pipeline: the functional test case files show `Not Run`, and
 ### AI actions
 - Main chat (not the agent) handled this turn.
 - Files changed: `CLAUDE.md` (§6 R-05, R-06; skill registry row), `.claude/skills/hw02-automate-test-area/SKILL.md` (wait pattern, fresh-page rule, R-05/R-06 pointers), this log (candidate decisions, header, turn 7), `chat_sessions/README.md` (row).
+- Commit on `main`, not pushed.
+
+---
+
+## Turn 8
+**Time:** 2026-12-03 17:10 (UTC+07) · **Model:** Claude Sonnet 5.5
+
+### Prompt (human, verbatim)
+````text
+update the functional test case to the appropriate status, fill "Phuc" as Tester to the RUN files, and other files that need my name
+````
+
+### Response (AI, verbatim)
+````markdown
+I set the test case statuses and filled in your name.
+
+**Test case statuses** (`## Status / Related bugs`, taken from RUN-01-build6 and RUN-02-prototype):
+
+| Case | Status |
+|---|---|
+| TC-DIV-001 | Fail on Build 6 · Pass on Prototype / BUG-001 (Confirmed) |
+| TC-ADD-001, TC-SUB-001, TC-MUL-001, TC-INPUT-001, TC-CAT-001, TC-INT-001, TC-CLEAR-001 | Pass on Build 6 · Pass on Prototype / None |
+
+Each case shows both builds and the run IDs. A single word would be unclear, since every case runs on two builds.
+
+**Your name, "Phuc", is now in:**
+- `Tester` in `RUN-01-build6.md` and `RUN-02-prototype.md`;
+- `Reported` in `BUG-001.md`;
+- `Human` in the session logs `2026-12-03_functional-pipeline` and `2026-12-03_project-foundation` (that log still had the placeholder).
+
+**Not changed:** `chat_sessions/2026-12-03_gui-pipeline.md` also has the placeholder. I left it alone because the GUI pipeline session may still be writing to it; you can fill it there.
+
+I logged this turn and committed only these files on `main`, not pushed.
+````
+
+### AI actions
+- Main chat handled this turn.
+- Files changed: `tests/test-cases/functional/TC-*.md` (8, status line), `tests/test-runs/build6/RUN-01-build6.md`, `tests/test-runs/prototype/RUN-02-prototype.md` (Tester), `tests/bugs/BUG-001.md` (Reported), `chat_sessions/2026-12-03_project-foundation.md` (Human), this log (Human, header, summary, turn 8).
+- Not changed: `chat_sessions/2026-12-03_gui-pipeline.md` (owned by the parallel GUI session).
 - Commit on `main`, not pushed.

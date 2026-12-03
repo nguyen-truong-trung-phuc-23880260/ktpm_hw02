@@ -29,4 +29,4 @@ Clear / Functional / State transition: Clear is tested from two states (after a 
 After Clear, in both scenarios: the Answer field is empty, the error message is empty, Integers only is unchecked, and First number, Second number and Operation keep the values entered (FR-CLEAR-01, observed on Prototype).
 
 ## Status / Related bugs
-Not Run / None
+Pass on Build 6 (RUN-01-build6) · Pass on Prototype (RUN-02-prototype) / None

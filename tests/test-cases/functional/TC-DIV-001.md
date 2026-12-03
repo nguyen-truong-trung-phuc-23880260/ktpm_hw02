@@ -35,4 +35,4 @@ Divide / Functional / Equivalence Partitioning + Boundary Value Analysis on the 
 > Note: the page lock after the error (Calculate/Clear stay disabled) is not checked here; it belongs to usability (NFR-USA-03).
 
 ## Status / Related bugs
-Not Run / None
+Fail on Build 6 (RUN-01-build6) · Pass on Prototype (RUN-02-prototype) / BUG-001 (Confirmed)

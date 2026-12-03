@@ -33,4 +33,4 @@ Numeric input check / Functional / Equivalence Partitioning on invalid input cla
 Each row shows exactly the expected error message and the Answer field stays empty (no new answer is calculated) (FR-INPUT-01).
 
 ## Status / Related bugs
-Not Run / None
+Pass on Build 6 (RUN-01-build6) · Pass on Prototype (RUN-02-prototype) / None

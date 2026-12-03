@@ -7,7 +7,7 @@
 | Ended | 2026-12-03 15:17 (UTC+07) |
 | Model(s) | Claude Sonnet 5.5 (`claude-sonnet-5-5`) |
 | Interface | Claude Code |
-| Human | <student name> |
+| Human | Phuc |
 | Phase / task | Setup – port the `.claude/` skills/agent and CLAUDE.md from HW03 to HW02 (Basic Calculator), folder structure, templates |
 | Related IDs | R-01..R-04 (carried over from HW03) |
 | Files created / changed | `CLAUDE.md` (rewritten for HW02); `.claude/skills/hw02-session-log/SKILL.md`, `.claude/skills/hw02-test-case-writer/SKILL.md`, `.claude/skills/hw02-automate-test-area/SKILL.md` (renamed from hw03-* and rewritten); `.claude/agents/hw02-area-pipeline.md` (created, replaces hw03-area-pipeline); `.claude/skills/hw03-parallel-worktree/` (deleted); `package.json` (scripts, repo links); `.gitignore` (created); folders + `.gitkeep` in `tests/test-runs/build6/evidence/`, `tests/test-runs/prototype/evidence/`, `tests/test-scripts/`; `chat_sessions/README.md` (cleaned); `tests/bugs/template.md` adapted (turn 4); Human review block removed from CLAUDE.md §4/§11, skills, agent, `chat_sessions/template.md` and the AI-audit template (turn 3); templates adapted: `requirements/template.md`, `tests/test-cases/template.md`, `tests/test-runs/template.md`, `tests/test-summary/template-*.md` (3 files); this log; fresh git repo (`git init`, first commit) |

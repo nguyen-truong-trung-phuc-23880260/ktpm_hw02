@@ -30,4 +30,4 @@ Integers only / Functional / Decision table (Integers only checked/unchecked × 
 Each row shows the expected answer (FR-INT-01, observed on Prototype). -3 in R4 or -7 in R5 would mean the value is floored, not cut toward zero; 3 in R2 would mean it is rounded.
 
 ## Status / Related bugs
-Not Run / None
+Pass on Build 6 (RUN-01-build6) · Pass on Prototype (RUN-02-prototype) / None

@@ -30,4 +30,4 @@ Concatenate / Functional / Equivalence Partitioning: letters, digits (which must
 Each row shows the expected answer, with no "is not a number" error message (FR-CAT-01, observed on Prototype). Row 2 giving 3 would mean the inputs were added, not joined.
 
 ## Status / Related bugs
-Not Run / None
+Pass on Build 6 (RUN-01-build6) · Pass on Prototype (RUN-02-prototype) / None

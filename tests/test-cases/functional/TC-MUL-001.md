@@ -30,4 +30,4 @@ Multiply / Functional / Equivalence Partitioning: integer × decimal and negativ
 Each row shows the expected answer and no error message (FR-MUL-01).
 
 ## Status / Related bugs
-Not Run / None
+Pass on Build 6 (RUN-01-build6) · Pass on Prototype (RUN-02-prototype) / None

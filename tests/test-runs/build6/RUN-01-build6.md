@@ -4,7 +4,7 @@
 |---|---|
 | Build | Build 6 (selected in the Build selector of https://testsheepnz.github.io/BasicCalculator.html) |
 | Date(s) | 2026-12-03 – |
-| Tester | <student name> – Functional: automated run by AI (session `2026-12-03_functional-pipeline`), results confirmed by the student at gate 3 |
+| Tester | Phuc – Functional: automated run by AI (session `2026-12-03_functional-pipeline`), results confirmed by the student at gate 3 |
 | Environment | Chromium (bundled with Playwright 1.65.2), headless, Windows 10 Pro, viewport 1280×720 (Desktop Chrome); Playwright, 1 worker, 0 retries |
 | Scope | Functional (8 TCs). Other areas: not run yet |
 | Test cases in scope | 8 so far (functional) |

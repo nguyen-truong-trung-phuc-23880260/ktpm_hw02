@@ -29,4 +29,4 @@ Add / Functional / Equivalence Partitioning: one value per input class (positive
 Each row shows the expected answer in the Answer field and no error message (observed on Prototype, FR-ADD-01).
 
 ## Status / Related bugs
-Not Run / None
+Pass on Build 6 (RUN-01-build6) · Pass on Prototype (RUN-02-prototype) / None

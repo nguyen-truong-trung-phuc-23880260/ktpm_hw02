@@ -28,4 +28,4 @@ Subtract / Functional / Equivalence Partitioning: a negative-result class and a 
 Each row shows the expected answer and no error message (observed on Prototype, FR-SUB-01). A result of 1 for row 1 would mean the operands are swapped.
 
 ## Status / Related bugs
-Not Run / None
+Pass on Build 6 (RUN-01-build6) · Pass on Prototype (RUN-02-prototype) / None
